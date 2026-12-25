@@ -12,6 +12,10 @@ const SUBJECTS = [
   "Just saying hi",
 ];
 
+/* Optional form backend (e.g. https://formspree.io/f/abcd1234). Set it in the
+   hosting environment; without it the form opens the visitor's email app. */
+const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+
 type Fields = { name: string; email: string; subject: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
 
@@ -78,7 +82,8 @@ export default function Contact() {
   const [errors, setErrors]   = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({});
   const [loading, setLoading] = useState(false);
-  const [sent, setSent]       = useState(false);
+  const [sent, setSent]       = useState<false | "sent" | "mailto">(false);
+  const [sendError, setSendError] = useState("");
 
   const setField = (name: keyof Fields, value: string) => {
     const next = { ...form, [name]: value };
@@ -98,10 +103,43 @@ export default function Contact() {
     const errs = validate(form);
     setErrors(errs);
     if (Object.keys(errs).length) return;
+    setSendError("");
+
+    // No form backend configured: hand the note to the visitor's email app so
+    // the message is never silently dropped.
+    if (!FORM_ENDPOINT) {
+      const body = `${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`;
+      window.location.href =
+        `mailto:${siteConfig.email}` +
+        `?subject=${encodeURIComponent(`[Portfolio] ${form.subject}`)}` +
+        `&body=${encodeURIComponent(body)}`;
+      setSent("mailto");
+      return;
+    }
+
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1100));
-    setLoading(false);
-    setSent(true);
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          _replyto: form.email.trim(),
+          _subject: `[Portfolio] ${form.subject}`,
+          subject: form.subject,
+          message: form.message.trim(),
+        }),
+      });
+      if (!res.ok) throw new Error(`Form endpoint returned ${res.status}`);
+      setSent("sent");
+    } catch {
+      setSendError(
+        `That didn't go through. Try again, or email me directly at ${siteConfig.email}.`,
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -120,12 +158,31 @@ export default function Contact() {
           {sent ? (
             /* Success state */
             <div className="animate-rise border border-ink px-6 py-12 sm:px-10">
-              <p className="font-display text-[1.75rem] font-semibold leading-tight text-ink">
-                Got it.{" "}
-                <span className="text-clay">I&apos;ll reply within 48 hours.</span>
-              </p>
+              {sent === "sent" ? (
+                <p className="font-display text-[1.75rem] font-semibold leading-tight text-ink">
+                  Got it.{" "}
+                  <span className="text-clay">I&apos;ll reply within 48 hours.</span>
+                </p>
+              ) : (
+                <p className="font-display text-[1.75rem] font-semibold leading-tight text-ink">
+                  Almost there.{" "}
+                  <span className="text-clay">Hit send in your email app.</span>
+                </p>
+              )}
               <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-mute">
-                Meanwhile, the repos are public — poke around.
+                {sent === "mailto" ? (
+                  <>
+                    Your note is ready in a new email. If nothing opened, write to{" "}
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="text-ink underline underline-offset-4 hover:text-clay"
+                    >
+                      {siteConfig.email}
+                    </a>
+                    .{" "}
+                  </>
+                ) : null}
+                Meanwhile, the repos are public. Poke around.
               </p>
               <a
                 href={siteConfig.github}
@@ -231,6 +288,12 @@ export default function Contact() {
                 )}
               </div>
 
+              {sendError && (
+                <p role="alert" className="text-sm text-clay animate-rise">
+                  {sendError}
+                </p>
+              )}
+
               <button
                 type="submit"
                 className="btn-primary w-full sm:w-auto"
@@ -254,6 +317,7 @@ export default function Contact() {
                   [siteConfig.email,  `mailto:${siteConfig.email}`],
                   ["keithunt-35",      siteConfig.github],
                   ["@keithunt_35",     siteConfig.twitter],
+                  ["LinkedIn",         siteConfig.linkedin],
                 ] as [string, string][]
               ).map(([label, href]) => (
                 <li key={label}>
