@@ -1,63 +1,61 @@
 import { skillGroups } from "@/data";
-import type { SkillGroup } from "@/data";
+import type { Skill, SkillGroup } from "@/data";
 
-const LEVEL_DOTS: Record<string, number> = { Advanced: 3, Intermediate: 2, Familiar: 1 };
-const LEVEL_LABEL: Record<string, string> = {
-  Advanced:     "Advanced",
-  Intermediate: "Intermediate",
-  Familiar:     "Familiar",
-};
+const LEVEL_DOTS: Record<Skill["level"], number> = { Advanced: 3, Intermediate: 2, Familiar: 1 };
 
-function Group({ group }: { group: SkillGroup }) {
+function Level({ level }: { level: Skill["level"] }) {
+  const dots = LEVEL_DOTS[level] ?? 1;
   return (
-    <div>
-      <h3 className="border-b border-ink pb-3 font-display text-xl font-semibold text-ink">
-        {group.label}
-      </h3>
+    <span
+      className="flex shrink-0 items-center gap-2"
+      role="img"
+      aria-label={`${level} proficiency`}
+    >
+      <span className="flex gap-[3px]" aria-hidden>
+        {[1, 2, 3].map((n) => (
+          <span
+            key={n}
+            className={`inline-block h-[5px] w-3 ${n <= dots ? "bg-ink" : "bg-line"}`}
+          />
+        ))}
+      </span>
+      <span className="font-mono text-[10px] uppercase tracking-wider text-mute" aria-hidden>
+        {level}
+      </span>
+    </span>
+  );
+}
+
+function Group({ group, index }: { group: SkillGroup; index: number }) {
+  return (
+    <div className="flex flex-col">
+      <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-3">
+        <h3 className="font-display text-xl font-semibold text-ink">{group.label}</h3>
+        <span className="font-mono text-[11px] text-mute" aria-hidden>
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+
       <ul role="list">
-        {group.skills.map((skill) => {
-          const dots = LEVEL_DOTS[skill.level] ?? 1;
-          return (
-            <li
-              key={skill.name}
-              className="group row"
-            >
-              {/* Mobile: stacked. sm+: 4-col / 8-col split */}
-              <div className="grid gap-3 sm:grid-cols-12 sm:items-baseline sm:gap-4 pl-0">
-                <div className="sm:col-span-4">
-                  {/* Name */}
-                  <p className="text-sm font-semibold text-ink">{skill.name}</p>
-
-                  {/* Level dots + label */}
-                  <div
-                    className="mt-2 flex items-center gap-2"
-                    role="img"
-                    aria-label={`${skill.level} proficiency`}
-                  >
-                    <span className="flex gap-[3px]">
-                      {[1, 2, 3].map((n) => (
-                        <span
-                          key={n}
-                          className={`inline-block h-[5px] w-[14px] transition-colors duration-120 ${
-                            n <= dots ? "bg-ink" : "bg-line"
-                          }`}
-                        />
-                      ))}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-mute">
-                      {LEVEL_LABEL[skill.level]}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Notes — always visible, slightly muted */}
-                <p className="text-sm leading-relaxed text-mute sm:col-span-8">
-                  {skill.notes}
-                </p>
-              </div>
-            </li>
-          );
-        })}
+        {group.skills.map((skill) => (
+          <li
+            key={skill.name}
+            className="group relative border-b border-line py-5 transition-colors duration-120
+                       hover:bg-ink/[0.025]"
+          >
+            {/* Name on the left, level on the right; notes get the full width below */}
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <p
+                className="text-[0.9375rem] font-semibold text-ink transition-colors
+                           duration-120 group-hover:text-clay"
+              >
+                {skill.name}
+              </p>
+              <Level level={skill.level} />
+            </div>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-mute">{skill.notes}</p>
+          </li>
+        ))}
       </ul>
     </div>
   );
@@ -72,9 +70,16 @@ export default function Skills() {
         Not a laundry list. The stack I actually ship with — and why.
       </p>
 
-      <div className="mt-12 grid gap-14 lg:grid-cols-3 lg:gap-10">
-        {skillGroups.map((group) => (
-          <Group key={group.label} group={group} />
+      {/* Legend */}
+      <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2" aria-hidden>
+        {(["Advanced", "Intermediate", "Familiar"] as const).map((l) => (
+          <Level key={l} level={l} />
+        ))}
+      </div>
+
+      <div className="mt-10 grid gap-14 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
+        {skillGroups.map((group, i) => (
+          <Group key={group.label} group={group} index={i} />
         ))}
       </div>
     </section>

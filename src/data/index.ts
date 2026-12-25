@@ -333,6 +333,8 @@ export type TimelineItem = {
   location: string;
   period: string;
   bullets: string[];
+  /** Short topics shown as chips under the bullets */
+  tags?: string[];
 };
 
 export const timeline: TimelineItem[] = [
@@ -342,10 +344,18 @@ export const timeline: TimelineItem[] = [
     title: "BSc Software Engineering",
     org: "Makerere University — COCIS",
     location: "Kampala, Uganda",
-    period: "2023 – Present (Expected 2027)",
+    period: "2023 – Present",
     bullets: [
-      "Coursework: Data Structures & Algorithms, Mobile Programming, Emerging Web Technologies, Data Science, Embedded Systems",
+      "Expected to graduate in 2027",
       "Capstone: MUKLadder, the tennis ladder app for the university club (BSE 3106)",
+      "Active in GDG on Campus, Web3 Club and the campus open-source community",
+    ],
+    tags: [
+      "Data Structures & Algorithms",
+      "Mobile Programming",
+      "Emerging Web Technologies",
+      "Data Science",
+      "Embedded Systems",
     ],
   },
   {
@@ -357,8 +367,9 @@ export const timeline: TimelineItem[] = [
     period: "2026",
     bullets: [
       "Graduated 11th of 18 in the April 2026 cohort, with developers from 9 countries",
-      "Eight weeks on Bitcoin internals from Mastering Bitcoin (3rd ed.): keys, transactions, scripts, Merkle trees, Lightning",
+      "Eight weeks on Bitcoin internals from Mastering Bitcoin (3rd ed.)",
     ],
+    tags: ["Keys & wallets", "Transactions", "Script", "Merkle trees", "Lightning"],
   },
   {
     id: "gdg",
@@ -404,10 +415,11 @@ export const timeline: TimelineItem[] = [
     location: "Kampala, Uganda",
     period: "2023 – 2024",
     bullets: [
-      "Developed firmware for sensor nodes (ESP32, Arduino) in MicroPython and C",
+      "Developed firmware for sensor nodes in MicroPython and C",
       "Built data pipelines from devices to dashboards over MQTT",
       "Took part in hardware hackathons, including an overnight fix-or-fail session",
     ],
+    tags: ["ESP32", "Arduino", "MicroPython", "C", "MQTT"],
   },
   {
     id: "tennis-captain",
