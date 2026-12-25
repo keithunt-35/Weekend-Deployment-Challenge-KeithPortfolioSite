@@ -1,6 +1,6 @@
 # Keith Tugume — Personal Portfolio
 
-> Personal portfolio and dev blog for Keith Tugume — Software Engineering student at Makerere University, building at the intersection of Web3, IoT, and machine learning in Kampala, Uganda.
+> Personal portfolio for Keith Tugume — Software Engineering student at Makerere University building Android and Flutter apps, Bitcoin tools, and AI for East African languages in Kampala, Uganda.
 
 **Live site → [https://main.d1h2b4dsagja3r.amplifyapp.com/](https://main.d1h2b4dsagja3r.amplifyapp.com/)**
 
@@ -14,8 +14,8 @@
 | Language | TypeScript 5.5 |
 | Styling | Tailwind CSS 3.4 |
 | Icons | [Lucide React](https://lucide.dev) |
-| Fonts | Fraunces (display) · IBM Plex Mono · Inter |
-| Deployment | [Vercel](https://vercel.com) |
+| Fonts | Fraunces (display) · IBM Plex Mono · Inter, self-hosted via `next/font` |
+| Deployment | [AWS Amplify](https://aws.amazon.com/amplify/) |
 
 ---
 
@@ -24,18 +24,22 @@
 ```
 src/
 ├── app/
-│   ├── layout.tsx        # Root layout + SEO metadata
+│   ├── layout.tsx        # Root layout, fonts, SEO metadata, JSON-LD
 │   ├── page.tsx          # Homepage — composes all sections
-│   └── globals.css       # Design tokens, Tailwind components
+│   ├── globals.css       # Design tokens, Tailwind components
+│   ├── icon.svg          # Favicon
+│   ├── opengraph-image.tsx # Social preview card, generated at build
+│   ├── robots.ts         # /robots.txt
+│   └── sitemap.ts        # /sitemap.xml
 ├── sections/
 │   ├── Hero.tsx          # Full-screen intro with typewriter
 │   ├── About.tsx         # Story, facts table, stats strip
 │   ├── Skills.tsx        # Three-group skill breakdown
 │   ├── Projects.tsx      # Filterable project case studies
 │   ├── Timeline.tsx      # Experience & education
-│   ├── Achievements.tsx  # Awards, numbers, testimonials
+│   ├── Achievements.tsx  # Awards with links to public proof
 │   ├── ImpossibleList.tsx# Living goals tracker with progress bar
-│   └── Contact.tsx       # Validated contact form
+│   └── Contact.tsx       # Validated contact form (Formspree or mailto)
 ├── components/
 │   ├── layout/
 │   │   ├── Navbar.tsx    # Sticky nav with active section tracking
@@ -122,18 +126,23 @@ Tokens are defined as raw RGB channels in `globals.css` so Tailwind's opacity mo
 
 ---
 
-## Deployment
+## Contact form
 
-The repo is connected to Vercel. Every push to `main` triggers a production deploy automatically.
+By default the form opens the visitor's email app with the note pre-filled, so no message is lost.
+To receive messages directly instead, create a free form at [Formspree](https://formspree.io) and set
+this environment variable in Amplify (App settings → Environment variables), then redeploy:
 
-To deploy your own fork:
-
-```bash
-npm i -g vercel
-vercel
+```
+NEXT_PUBLIC_FORM_ENDPOINT=https://formspree.io/f/your-form-id
 ```
 
-Vercel auto-detects Next.js — no configuration file needed.
+---
+
+## Deployment
+
+The repo is connected to AWS Amplify. Every push to `main` triggers a production deploy.
+The canonical URL used for SEO and social cards is `siteConfig.url` in `src/data/index.ts`;
+change it there if you add a custom domain.
 
 ---
 
@@ -145,7 +154,7 @@ Vercel auto-detects Next.js — no configuration file needed.
 
 ## Roadmap
 
-- [ ] Wire contact form to a real email API (Resend / Formspree)
+- [x] Wire contact form to a real email API (Formspree, with mailto fallback)
 - [ ] Add `/blog` route with MDX post support
 - [ ] Add `/projects/[slug]` individual case study pages
 - [ ] Dark mode toggle
@@ -157,4 +166,4 @@ Vercel auto-detects Next.js — no configuration file needed.
 **Keith Tugume** — BSc Software Engineering, Makerere University  
 Kampala, Uganda 🇺🇬
 
-[GitHub](https://github.com/keithunt-35) · [X / Twitter](https://x.com/keithunt_35) · [keithunt35@duck.com](mailto:keithunt35@duck.com)
+[GitHub](https://github.com/keithunt-35) · [LinkedIn](https://www.linkedin.com/in/keithunt35) · [X / Twitter](https://x.com/keithunt_35) · [keithunt35@duck.com](mailto:keithunt35@duck.com)
