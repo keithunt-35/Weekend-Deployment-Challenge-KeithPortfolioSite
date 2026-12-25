@@ -11,8 +11,9 @@ const FACTS = [
 ] as const;
 
 const NOW = [
-  "Shipping 12 projects in 12 months",
-  "Going deeper on Solidity and AWS",
+  "Getting MUKLadder ready for the whole tennis club",
+  "Going deeper on Bitcoin and Lightning",
+  "Building AI tools that explain things in Luganda",
   "Training for competitive tennis",
 ];
 
@@ -34,18 +35,26 @@ export default function About() {
             patience, strategy, and losing badly before you win cleanly.
           </p>
           <p>
-            I&apos;m in year two of a{" "}
-            <span className="text-ink">BSc in Software Engineering at Makerere COCIS</span> —
+            I&apos;m in my third year of a{" "}
+            <span className="text-ink">BSc in Software Engineering at Makerere COCIS</span>,
             working the edges:{" "}
-            <span className="text-ink">IoT</span>,{" "}
-            <span className="text-ink">Web3</span>, and{" "}
-            <span className="text-ink">machine learning</span>. The IoT-ra Lab internship meant
-            embedded hardware, hackathons, and more than one board that smelled like smoke.
+            <span className="text-ink">mobile</span>,{" "}
+            <span className="text-ink">Bitcoin</span>, and{" "}
+            <span className="text-ink">applied AI</span>. Lately that means Android apps that
+            keep working offline, a Flutter app that runs our tennis ladder, and AI that reads
+            a medicine label back to you in Luganda.
           </p>
           <p>
-            I run community for Web3 Club Makerere and GDG on Campus — which mostly means
-            proving smart contracts aren&apos;t magic tricks. Off court I&apos;m assistant
-            captain of the Makerere tennis team.
+            Before that came the IoT-ra Lab internship: embedded hardware, hackathons, and more
+            than one board that smelled like smoke. Then{" "}
+            <span className="text-ink">Btrust Builders</span>, where I graduated 11th in the
+            April 2026 Mastering Bitcoin cohort.
+          </p>
+          <p>
+            I do community work for GDG on Campus and Web3 Club Makerere, and bring demos to
+            BitDevs Kampala. Mostly that means proving Merkle trees and smart contracts
+            aren&apos;t magic tricks. Off the keyboard I&apos;m assistant captain of the
+            Makerere tennis team.
           </p>
           <p className="text-ink font-medium">
             If you&apos;re building something ambitious and need someone who likes hard

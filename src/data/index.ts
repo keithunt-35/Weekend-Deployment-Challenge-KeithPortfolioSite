@@ -1,24 +1,25 @@
 // ─── Site-wide data ───────────────────────────────────────────────────────────
 // Single source of truth for all content rendered on the site.
+// Projects, ranks and dates are taken from public sources (GitHub repos,
+// pathways.btrust.tech). Keep them that way: link to proof where you can.
 
 export const siteConfig = {
   name: "Keith Tugume",
+  fullName: "Tugume Keith Kaganda",
   // Canonical URL of this deployment (AWS Amplify). Used for SEO metadata,
   // the sitemap, and social preview cards.
   url: "https://main.d1h2b4dsagja3r.amplifyapp.com",
   role: "Software Engineering Student",
   tagline: "Building the Tech Africa Deserves — One Line at a Time.",
   pitch:
-    "I write code that connects hardware to cloud, tokens to users, and ideas to reality. Currently studying Software Engineering at Makerere University while shipping 12 projects in 12 months — and serving aces on the side.",
+    "I build Android and Flutter apps, Bitcoin tools, and AI that understands Luganda and Swahili. Third-year Software Engineering student at Makerere University, and assistant captain of the tennis club when I'm not shipping.",
   location: "Kampala, Uganda",
   email: "keithunt35@duck.com",
   github: "https://github.com/keithunt-35",
   twitter: "https://x.com/keithunt_35",
   linkedin: "https://www.linkedin.com/in/keithunt35",
-  currentSite: "https://keiths-site-gamma.vercel.app",
   university: "Makerere University",
   degree: "BSc Software Engineering",
-  tags: ["#OpenSource", "#Web3", "#IoT", "#MachineLearning", "#FullStack", "#Kampala"],
 };
 
 // ─── Skills ───────────────────────────────────────────────────────────────────
@@ -41,34 +42,34 @@ export const skillGroups: SkillGroup[] = [
     icon: "code",
     skills: [
       {
-        name: "Java",
+        name: "Kotlin",
         level: "Advanced",
-        notes: "Primary OOP language; backend services, data structures coursework",
+        notes: "Native Android with Jetpack Compose, coroutines and StateFlow",
+      },
+      {
+        name: "TypeScript / JavaScript",
+        level: "Advanced",
+        notes: "React, Next.js, TanStack Start, Express; TS for anything production-bound",
       },
       {
         name: "Python",
         level: "Advanced",
-        notes: "ML pipelines, scripting, data wrangling, rapid prototyping",
+        notes: "AI apps with the Gemini API, Streamlit, data science notebooks, scripting",
       },
       {
-        name: "JavaScript / TypeScript",
+        name: "Java",
         level: "Advanced",
-        notes: "Full-stack JS — React, Next.js, Node.js; TS for anything production-bound",
+        notes: "OOP and data structures coursework, software testing, desktop and web apps",
       },
       {
-        name: "Solidity",
+        name: "Dart",
         level: "Intermediate",
-        notes: "Smart contract development; ERC standards, DeFi patterns",
+        notes: "Flutter apps for Android-first, cross-platform delivery",
       },
       {
-        name: "C / C++",
+        name: "PHP",
         level: "Intermediate",
-        notes: "Embedded systems, microcontroller programming (Arduino, ESP32)",
-      },
-      {
-        name: "Bash / Shell",
-        level: "Intermediate",
-        notes: "Automation, CI scripts, Linux administration",
+        notes: "Laravel and plain-PHP web systems from Emerging Web Technologies coursework",
       },
     ],
   },
@@ -77,29 +78,34 @@ export const skillGroups: SkillGroup[] = [
     icon: "layers",
     skills: [
       {
-        name: "Web3 & Blockchain",
+        name: "Android",
         level: "Advanced",
-        notes: "Smart contracts, wallet integration (ethers.js/wagmi), DApp architecture on EVM chains",
+        notes: "Compose + Material 3, MVVM, Hilt, offline-first Firestore caching, push notifications",
       },
       {
-        name: "IoT & Embedded Systems",
-        level: "Advanced",
-        notes: "Sensor integration, firmware development, MQTT, edge computing",
-      },
-      {
-        name: "Machine Learning",
+        name: "Flutter & Firebase",
         level: "Intermediate",
-        notes: "Supervised learning, NLP basics, model integration; scikit-learn, TensorFlow/Keras",
+        notes: "Server-enforced business rules in Cloud Functions, security rules, emulator testing, CI",
+      },
+      {
+        name: "Bitcoin",
+        level: "Intermediate",
+        notes: "Btrust Mastering Bitcoin graduate; Merkle trees and SPV, sCrypt contracts, Lightning basics",
+      },
+      {
+        name: "Applied AI",
+        level: "Intermediate",
+        notes: "Gemini and Gemma 4 for multimodal OCR, translation and chat in Luganda, Swahili and English",
       },
       {
         name: "Full-Stack Web",
         level: "Advanced",
-        notes: "Next.js / React frontends, REST & GraphQL APIs, PostgreSQL, Prisma, Vercel",
+        notes: "React and Next.js frontends, REST APIs, Laravel, PostgreSQL and MySQL, Vercel and Amplify",
       },
       {
-        name: "Developer Tooling",
+        name: "IoT & Embedded",
         level: "Intermediate",
-        notes: "CLI tools, portfolio generators, productivity scripts, open-source contributions",
+        notes: "Arduino and ESP32 sensor work, Africa's Talking APIs for SMS and USSD",
       },
     ],
   },
@@ -110,32 +116,32 @@ export const skillGroups: SkillGroup[] = [
       {
         name: "Git / GitHub",
         level: "Advanced",
-        notes: "Version control, open-source collaboration, GitHub Actions CI",
+        notes: "90+ public repos, GitHub Actions CI, open-source workflow",
       },
       {
-        name: "Docker",
-        level: "Intermediate",
-        notes: "Containerization, local dev environments, deployment consistency",
+        name: "Firebase",
+        level: "Advanced",
+        notes: "Auth, Cloud Firestore, Cloud Functions, Cloud Messaging, Storage",
       },
       {
         name: "Linux",
         level: "Advanced",
-        notes: "Primary development OS; Ubuntu/Debian, systemd, cron",
+        notes: "Primary development OS; shell scripting, cron, systemd",
       },
       {
-        name: "AWS",
+        name: "Google AI Studio",
         level: "Intermediate",
-        notes: "S3, Lambda, EC2 — cloud deployments and serverless experiments",
+        notes: "Prompt design, Gemini API keys and model selection, AI Studio deployments",
       },
       {
-        name: "Vercel / Netlify",
-        level: "Advanced",
-        notes: "JAMstack deployments, edge functions",
-      },
-      {
-        name: "Hardhat / Foundry",
+        name: "Vercel / AWS Amplify",
         level: "Intermediate",
-        notes: "Ethereum local dev, contract testing & deployment",
+        notes: "Deploying Next.js and static sites; this portfolio runs on Amplify",
+      },
+      {
+        name: "Docker",
+        level: "Intermediate",
+        notes: "Containerised local environments and consistent deployments",
       },
     ],
   },
@@ -149,6 +155,7 @@ export type Project = {
   year: string;
   status: string;
   stack: string[];
+  /** Exact-match filter categories used by the chips in Projects.tsx */
   tags: string[];
   summary: string;
   problem: string;
@@ -162,117 +169,129 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "portforge",
-    title: "Portforge",
-    year: "2024",
-    status: "Shipped · Open Source",
-    stack: ["Next.js 14", "TypeScript", "Tailwind CSS", "GitHub API", "Vercel"],
-    tags: ["Full-Stack", "Developer Tooling", "Open Source"],
-    summary: "A Next.js portfolio generator that reads your GitHub and builds a deployable portfolio in minutes.",
+    slug: "mukladder",
+    title: "MUKLadder",
+    year: "2026",
+    status: "Capstone · Feature-complete demo",
+    stack: ["Flutter", "Dart", "Firebase Cloud Functions", "Cloud Firestore", "FCM", "GitHub Actions"],
+    tags: ["Mobile", "Full-Stack"],
+    summary:
+      "The Makerere University Tennis Ladder in your pocket: live standings, challenges, score reporting, automatic rankings, payments and disputes.",
     problem:
-      "Every developer needs a portfolio, but setting one up from scratch is a Friday evening lost to boilerplate. Most templates are too generic or too locked-in.",
-    role: "Solo developer — concept to design to deployment.",
+      "The club ran its ranking ladder by hand over WhatsApp and spreadsheets. Chasing scores and payments was slow, error-prone and impossible to audit.",
+    role: "Co-developer in a team of 3 for the BSE 3106 Mobile Networks and Computing capstone.",
     solution:
-      "Portforge ingests a GitHub username, pulls pinned repos via the GitHub REST API, and generates a polished, deployable portfolio. Users pick a theme, add a bio, and get a live Vercel URL instantly. ISR keeps repo data fresh without full rebuilds.",
+      "Every rule-sensitive action (placing a challenge, recording a result, moving a player) runs in trusted Cloud Functions, never on the phone. Deadlines use server time in Africa/Kampala. Admins get queues, alerts and CSV exports; players get the app in English, Kiswahili or Luganda.",
     outcome:
-      "Used by 10+ students at Makerere. Featured in the Web3 Club monthly showcase. Most-starred personal repo.",
-    repoUrl: "https://github.com/keithunt-35/portforge",
-    demoUrl: "https://portforge.vercel.app",
+      "Feature-complete for the demo with CI on every push. MIT-licensed and preparing for rollout to the club.",
+    repoUrl: "https://github.com/keithunt-35/mukladder",
     featured: true,
+  },
+  {
+    slug: "mukwano-rafiki",
+    title: "Mukwano-Rafiki",
+    year: "2026",
+    status: "Hackathon · Live demo",
+    stack: ["React", "TypeScript", "Express", "Gemini API", "Google AI Studio", "Vite"],
+    tags: ["AI", "Hackathon"],
+    summary:
+      "A multilingual helper for East Africa that translates between Luganda, Swahili and English and chats the way people really speak.",
+    problem:
+      "Millions of people speak Luganda and Swahili, but most apps and AI tools handle these languages poorly. That makes clinics, markets and schools harder to navigate.",
+    role: "Builder for MLH's Hack the Halls hackathon.",
+    solution:
+      "Context-aware translation (General, Health, Market, School) with confidence badges, a chatbot that understands mixed-language slang, a tap-to-talk voice translator, and a test mode where native speakers grade each translation.",
+    outcome:
+      "Shipped a working demo and video during the hackathon, with a feedback loop for users to correct bad translations.",
+    repoUrl: "https://github.com/keithunt-35/hack_the_halls_cavendish",
+    demoUrl: "https://mukwano-rafiki.ai.studio/",
+    featured: true,
+  },
+  {
+    slug: "label-reader",
+    title: "Label & Package Reader Uganda",
+    year: "2026",
+    status: "Hackathon · Prototype",
+    stack: ["Python", "Streamlit", "Gemma 4", "Gemini API"],
+    tags: ["AI", "Hackathon"],
+    summary:
+      "Photograph a medicine box, fertiliser bag or food label and get it explained in structured English and simple, read-aloud Luganda.",
+    problem:
+      "Small print on medicine and agro-input packaging is hard to read for people with limited schooling, and getting a dosage or mix ratio wrong is dangerous.",
+    role: "Solo developer.",
+    solution:
+      "Gemma 4 (gemma-4-26b-a4b-it) does multimodal OCR on the photo, then a constrained prompt rewrites the label into short, everyday Luganda sentences suitable for reading aloud.",
+    outcome: "Built for a Gemma 4 hackathon. Runs on a free Gemini API key.",
+    repoUrl: "https://github.com/keithunt-35/stunning-octo-carnival",
+    featured: true,
+  },
+  {
+    slug: "crisis-desk-mobile",
+    title: "Crisis Desk Mobile",
+    year: "2026",
+    status: "Android · In development",
+    stack: ["Kotlin", "Jetpack Compose", "Hilt", "Cloud Firestore", "FCM", "MVVM"],
+    tags: ["Mobile"],
+    summary:
+      "A field-staff app for event incident command: log an incident in under 20 seconds and see it on the command dashboard instantly.",
+    problem:
+      "During live events, staff report problems over radio and chat. Incidents get lost, duplicated or stuck without an owner.",
+    role: "Solo Android developer.",
+    solution:
+      "Category chips and colour-coded severity for fast logging, Firestore snapshot listeners for real-time sync, offline disk caching for basements and dead zones, role-aware task views, and FCM push alerts to lock screens.",
+    outcome: "Native Android client for an Event Emergency Room and Incident Command Center.",
+    repoUrl: "https://github.com/keithunt-35/crisisDeskMobile",
+    featured: true,
+  },
+  {
+    slug: "merkle-visualizer",
+    title: "Merkle Tree Visualizer",
+    year: "2026",
+    status: "Live · BitDevs Kampala",
+    stack: ["JavaScript", "Web Crypto API", "HTML", "CSS"],
+    tags: ["Bitcoin"],
+    summary:
+      "An interactive demo of how Bitcoin builds Merkle trees, computes the Merkle root, and proves a transaction with SPV.",
+    problem:
+      "Merkle trees and SPV proofs are easy to recite and hard to picture. Slides don't show what happens when one transaction changes.",
+    role: "Solo developer, built for the May 2026 BitDevs Kampala session.",
+    solution:
+      "Add or tamper with transactions and watch the tree rebuild step by step with real SHA-256 hashes. Changed nodes turn red, and the app walks through Merkle proofs and a simplified block header.",
+    outcome: "Runs in any browser with no install. Based on Mastering Bitcoin, chapter 7.",
+    repoUrl: "https://github.com/keithunt-35/bitdevs-may-presentation-simulation-2026",
+    demoUrl: "https://bitdevs-may-presentation-simulation.vercel.app",
+    featured: false,
   },
   {
     slug: "quizspark",
     title: "QuizSpark",
-    year: "2024",
-    status: "Prototype · Hackathon Winner",
-    stack: ["Next.js", "OpenAI API", "Solidity", "ethers.js", "Polygon Mumbai", "MongoDB"],
-    tags: ["Web3", "AI/ML", "Full-Stack"],
-    summary:
-      "AI-generated quizzes with results minted as soulbound tokens on Polygon — making academic credentials unforgeable.",
-    problem:
-      "Academic certificates are trivially forged and quiz results in remote assessments are unreliable. What if test results were cryptographically verifiable on-chain?",
-    role: "Lead developer (team of 3) — smart contract design, AI integration, and frontend.",
+    year: "2026",
+    status: "Demo",
+    stack: ["React", "TypeScript", "TanStack Start", "Vite", "Tailwind CSS"],
+    tags: ["Full-Stack"],
+    summary: "A Kahoot-style live quiz: hosts get a 6-digit PIN, players join from any device and race the timer.",
+    problem: "Classroom and community quizzes need something quick to set up that works without accounts.",
+    role: "Solo developer.",
     solution:
-      "Instructors submit a topic; OpenAI generates the question set. On completion, each student's score is minted as a soulbound token (SBT) on Polygon — public, permanent, non-transferable.",
-    outcome:
-      'Won "Most Innovative Use of Blockchain" at a campus hackathon. Presented to faculty as a proof-of-concept for decentralized academic credentials.',
-    repoUrl: "https://github.com/keithunt-35/quizspark",
-    featured: true,
-  },
-  {
-    slug: "iot-soil-monitor",
-    title: "IoT Soil Monitor",
-    year: "2023–2024",
-    status: "Lab Prototype · IoT-ra Internship",
-    stack: ["ESP32", "MicroPython", "MQTT", "Node-RED", "InfluxDB", "Grafana", "Africa's Talking API"],
-    tags: ["IoT", "Embedded", "Agriculture"],
-    summary:
-      "A $15 WiFi-connected soil monitoring node that alerts farmers before over-irrigation happens — built for Ugandan cooperatives.",
-    problem:
-      "Small-scale farmers in Uganda over- or under-irrigate because they're guessing. Commercial systems cost hundreds of dollars and require proprietary apps.",
-    role: "Embedded firmware developer and dashboard integration. Part of a 4-person IoT-ra Lab team.",
-    solution:
-      "ESP32 node reads soil moisture and temperature every 5 minutes, publishes JSON via MQTT. Node-RED routes data to InfluxDB; Grafana renders a live dashboard. Deep-sleep extends battery life to ~3 weeks. Africa's Talking API handles SMS alerts.",
-    outcome:
-      "Deployed in a 3-week pilot near Kampala. Reduced over-irrigation incidents by an estimated 40% during the trial.",
-    repoUrl: "https://github.com/keithunt-35/soil-monitor",
-    featured: true,
-  },
-  {
-    slug: "tennis-ladder",
-    title: "Tennis Ladder App",
-    year: "2024",
-    status: "Live · Internal",
-    stack: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "Railway"],
-    tags: ["Full-Stack", "Sports Tech"],
-    summary:
-      "A web app that replaced WhatsApp chaos for the Makerere tennis club — live rankings, match logging, court booking.",
-    problem:
-      "The Makerere tennis club managed its ranking ladder on WhatsApp and a handwritten sheet. As Assistant Captain, I got tired of the chaos and decided to fix it.",
-    role: "Solo developer + product owner (I was also the primary user).",
-    solution:
-      "Full-stack web app with live rankings using an Elo-inspired algorithm, match result logging, opponent challenges, and court booking. Magic-link email auth — no passwords for club members.",
-    outcome: "60+ active members onboarded. Match dispute rate dropped to near zero. Still in active use.",
-    repoUrl: "https://github.com/keithunt-35/tennis-ladder",
-    demoUrl: "https://maktennis.up.railway.app",
-    featured: true,
-  },
-  {
-    slug: "aws-serverless-examples",
-    title: "AWS Serverless Examples",
-    year: "2024",
-    status: "Open Source · Reference Repo",
-    stack: ["AWS Lambda", "S3", "API Gateway", "DynamoDB", "SAM CLI", "Python"],
-    tags: ["Cloud", "AWS", "Open Source"],
-    summary:
-      "A curated collection of 10+ AWS serverless patterns with SAM templates, READMEs, and one-command deploy scripts.",
-    problem:
-      "AWS documentation is dense. I kept rebuilding the same Lambda + API Gateway patterns from scratch. I needed a clean reference I'd actually return to.",
-    role: "Solo author.",
-    solution:
-      "10+ serverless patterns: REST APIs, S3 event triggers, DynamoDB CRUD, scheduled jobs, serverless auth. Each pattern has a SAM template, README, and a Makefile with `make deploy` / `make destroy` targets.",
-    outcome:
-      "Used in a GDG on Campus cloud fundamentals workshop. 15+ stars from Makerere students.",
-    repoUrl: "https://github.com/keithunt-35/aws-serverless-examples",
+      "Hosts create a game and open a lobby with a PIN; players join with /join?pin=. Room state syncs live across tabs through browser storage.",
+    outcome: "Working host, lobby, join and play flows.",
+    repoUrl: "https://github.com/keithunt-35/quiz-spark",
     featured: false,
   },
   {
-    slug: "web3-voting-dapp",
-    title: "Web3 Voting DApp",
-    year: "2024",
-    status: "Open Source · Workshop",
-    stack: ["Solidity", "Hardhat", "React", "ethers.js", "MetaMask", "Sepolia"],
-    tags: ["Web3", "Blockchain", "Education"],
-    summary:
-      "A transparent on-chain voting DApp built as a GDG workshop — complex enough to teach real patterns, simple enough to deploy in 10 minutes.",
-    problem:
-      "Most Web3 tutorials are either too shallow or too deep. I needed a project that teaches real Solidity patterns without losing the room.",
-    role: "Workshop facilitator + sole codebase developer.",
+    slug: "scrypt-voting",
+    title: "On-chain Voting with sCrypt",
+    year: "2025",
+    status: "Talk demo · Blockchain DevFest Kampala",
+    stack: ["sCrypt", "TypeScript", "Bitcoin testnet"],
+    tags: ["Bitcoin"],
+    summary: "A voting smart contract on Bitcoin, built to present at Blockchain DevFest Kampala.",
+    problem: "Most developers assume smart contracts only exist on Ethereum.",
+    role: "Developer and presenter.",
     solution:
-      "Admin deploys a contract, registers candidates, opens a vote window. Any connected wallet votes once. Results tally live. Built with access control via `onlyOwner`, events for frontend reactivity, and one-command Hardhat deploy.",
-    outcome:
-      "20+ students deployed their own contract instance during the workshop. 85% post-survey rating as most useful Web3 intro they had encountered.",
-    repoUrl: "https://github.com/keithunt-35/web3-voting-dapp",
+      "Wrote the voting logic as an sCrypt contract, alongside a tic-tac-toe contract (tic-taChain) tested against the Bitcoin testnet.",
+    outcome: "Presented at Blockchain DevFest Kampala 2025.",
+    repoUrl: "https://github.com/keithunt-35/onchain_votting_app_on-sCrypt",
     featured: false,
   },
 ];
@@ -291,17 +310,27 @@ export type TimelineItem = {
 
 export const timeline: TimelineItem[] = [
   {
-    id: "iotra",
-    type: "work",
-    title: "Embedded Systems Intern",
-    org: "IoT-ra Lab",
+    id: "makerere",
+    type: "education",
+    title: "BSc Software Engineering",
+    org: "Makerere University — COCIS",
     location: "Kampala, Uganda",
-    period: "2023 – 2024",
+    period: "2023 – Present (Expected 2027)",
     bullets: [
-      "Developed firmware for sensor nodes (ESP32, Arduino) in MicroPython and C",
-      "Built real-time data pipelines: MQTT → Node-RED → InfluxDB → Grafana",
-      "Participated in 3 hardware hackathons, including an overnight fix-or-fail session",
-      "Prototyped a low-cost soil monitoring system deployed in a community pilot",
+      "Coursework: Data Structures & Algorithms, Mobile Programming, Emerging Web Technologies, Data Science, Embedded Systems",
+      "Capstone: MUKLadder, the tennis ladder app for the university club (BSE 3106)",
+    ],
+  },
+  {
+    id: "btrust",
+    type: "education",
+    title: "Mastering Bitcoin",
+    org: "Btrust Builders",
+    location: "Online",
+    period: "2026",
+    bullets: [
+      "Graduated 11th of 18 in the April 2026 cohort, with developers from 9 countries",
+      "Eight weeks on Bitcoin internals from Mastering Bitcoin (3rd ed.): keys, transactions, scripts, Merkle trees, Lightning",
     ],
   },
   {
@@ -312,9 +341,20 @@ export const timeline: TimelineItem[] = [
     location: "Kampala, Uganda",
     period: "2023 – Present",
     bullets: [
-      "Organize monthly developer talks, workshops, and study jams",
-      "Led a 2-day Web3 + Cloud workshop series with 40+ attendees",
+      "Help organise developer talks, workshops and study jams at COCIS",
       "Maintain the chapter's GitHub org and event communications",
+    ],
+  },
+  {
+    id: "bitdevs",
+    type: "community",
+    title: "Member & Demo Builder",
+    org: "BitDevs Kampala",
+    location: "Kampala, Uganda",
+    period: "2025 – Present",
+    bullets: [
+      "Built the interactive Merkle tree and SPV visualizer for the May 2026 session",
+      "Presented an sCrypt on-chain voting app at Blockchain DevFest Kampala 2025",
     ],
   },
   {
@@ -325,9 +365,21 @@ export const timeline: TimelineItem[] = [
     location: "Kampala, Uganda",
     period: "2023 – Present",
     bullets: [
-      "Curate and deliver weekly content on blockchain, DeFi, and Web3 infrastructure",
-      "Onboarded 30+ students to their first wallet and first smart contract deployment",
-      "Coordinate speakers from the Ugandan and Pan-African crypto ecosystem",
+      "Curate and deliver weekly content on Bitcoin, blockchain and Web3 infrastructure",
+      "Help students set up their first wallet and deploy their first contract",
+    ],
+  },
+  {
+    id: "iotra",
+    type: "work",
+    title: "Embedded Systems Intern",
+    org: "IoT-ra Lab",
+    location: "Kampala, Uganda",
+    period: "2023 – 2024",
+    bullets: [
+      "Developed firmware for sensor nodes (ESP32, Arduino) in MicroPython and C",
+      "Built data pipelines from devices to dashboards over MQTT",
+      "Took part in hardware hackathons, including an overnight fix-or-fail session",
     ],
   },
   {
@@ -338,33 +390,9 @@ export const timeline: TimelineItem[] = [
     location: "Kampala, Uganda",
     period: "2023 – Present",
     bullets: [
-      "Manage scheduling, rankings, and match logistics for 60+ members",
+      "Help run scheduling, rankings and match logistics for the club ladder",
       "Represent the club in inter-university competitions",
-      "Built and maintain the internal tennis ladder web app",
-    ],
-  },
-  {
-    id: "makerere",
-    type: "education",
-    title: "BSc Software Engineering",
-    org: "Makerere University — COCIS",
-    location: "Kampala, Uganda",
-    period: "2023 – Present (Expected 2027)",
-    bullets: [
-      "Relevant coursework: Data Structures & Algorithms, Operating Systems, Database Systems, Computer Networks, Embedded Systems",
-      "Active in GDSC, Web3 Club, and the university open-source community",
-    ],
-  },
-  {
-    id: "btrust",
-    type: "education",
-    title: "Mastering Bitcoin",
-    org: "BTrust Builders",
-    location: "Online",
-    period: "2024",
-    bullets: [
-      "Finished 11th out of all global participants",
-      "Deep dive into Bitcoin protocol internals: UTXOs, scripting, Lightning Network, key management",
+      "Building MUKLadder to replace the WhatsApp-and-spreadsheet ladder",
     ],
   },
 ];
@@ -372,54 +400,58 @@ export const timeline: TimelineItem[] = [
 // ─── Achievements ─────────────────────────────────────────────────────────────
 
 export type Achievement = {
-  emoji: string;
   title: string;
   detail: string;
   year: string;
+  url?: string;
 };
 
 export const achievements: Achievement[] = [
   {
-    emoji: "🥇",
-    title: 'Hackathon — "Most Innovative Blockchain"',
-    detail: "QuizSpark, campus hackathon",
-    year: "2024",
+    title: "Btrust Mastering Bitcoin — 11th of 18",
+    detail: "April 2026 cohort, developers from 9 countries",
+    year: "2026",
+    url: "https://pathways.btrust.tech/graduates",
   },
   {
-    emoji: "🎓",
-    title: "BTrust Mastering Bitcoin — 11th Place",
-    detail: "Top finisher out of all global participants",
-    year: "2024",
+    title: "MLH Hack the Halls — Mukwano-Rafiki",
+    detail: "Luganda / Swahili / English translator and chatbot, shipped with a live demo",
+    year: "2026",
+    url: "https://mukwano-rafiki.ai.studio/",
   },
   {
-    emoji: "🎾",
+    title: "Gemma 4 hackathon — Label & Package Reader",
+    detail: "Multimodal OCR that explains labels in simple Luganda",
+    year: "2026",
+    url: "https://github.com/keithunt-35/stunning-octo-carnival",
+  },
+  {
+    title: "BitDevs Kampala — Merkle tree visualizer",
+    detail: "Interactive demo for the May 2026 session",
+    year: "2026",
+    url: "https://bitdevs-may-presentation-simulation.vercel.app",
+  },
+  {
+    title: "Blockchain DevFest Kampala — speaker demo",
+    detail: "On-chain voting with sCrypt on Bitcoin",
+    year: "2025",
+  },
+  {
+    title: "Africa's Talking IoT Hardware Hackathon",
+    detail: "Hardware + AT APIs, Kampala",
+    year: "2025",
+    url: "https://github.com/keithunt-35/iot-hardware-hack-at-AT",
+  },
+  {
     title: "Makerere Tennis — Assistant Captain",
-    detail: "Leadership role, 60+ member club",
+    detail: "Leadership role in the university club",
     year: "2023–Present",
   },
   {
-    emoji: "🌍",
-    title: "GDG on Campus — 40+ workshop attendees",
-    detail: "Web3 + Cloud workshop series",
-    year: "2024",
-  },
-  {
-    emoji: "💻",
-    title: "50+ GitHub Repos",
-    detail: "Active open-source contributor",
+    title: "90+ public GitHub repos",
+    detail: "Coursework, hackathons, talks and side projects",
     year: "Ongoing",
-  },
-  {
-    emoji: "🌱",
-    title: "IoT Community Pilot",
-    detail: "Soil monitor deployed — ~40% irrigation improvement",
-    year: "2024",
-  },
-  {
-    emoji: "📦",
-    title: "12 Projects / 12 Months Challenge",
-    detail: "In progress",
-    year: "2024–2025",
+    url: "https://github.com/keithunt-35",
   },
 ];
 
@@ -441,11 +473,11 @@ export const impossibleList: ImpossibleCategory[] = [
     label: "Already Done",
     emoji: "✅",
     items: [
-      { text: "Finish a hardware hackathon", done: true },
+      { text: "Finish a hardware hackathon (Africa's Talking IoT hack)", done: true },
       { text: "Deploy a smart contract to a live testnet", done: true },
-      { text: "Earn a technical certification (BTrust Mastering Bitcoin — 11th)", done: true },
-      { text: "Lead a developer community (GDG + Web3 Club Makerere)", done: true },
-      { text: "Build and ship a tool other developers actually use (Portforge)", done: true },
+      { text: "Graduate from Btrust Mastering Bitcoin (11th of 18)", done: true },
+      { text: "Present a demo at a developer conference (Blockchain DevFest Kampala)", done: true },
+      { text: "Build AI that speaks Luganda (Mukwano-Rafiki, Label Reader)", done: true },
       { text: "Complete an internship in a technical role (IoT-ra Lab)", done: true },
     ],
   },
@@ -453,8 +485,8 @@ export const impossibleList: ImpossibleCategory[] = [
     label: "In Progress",
     emoji: "🔄",
     items: [
+      { text: "Launch MUKLadder to the whole Makerere tennis ladder", done: false },
       { text: "Ship 12 meaningful projects in 12 months", done: false },
-      { text: "Deploy a Web3 product with real users (not just testnet)", done: false },
       { text: "Contribute a merged PR to a major open-source project (1000+ stars)", done: false },
       { text: "Compete in a professional / semi-pro tennis tournament", done: false },
       { text: "Build a product that generates revenue — any amount", done: false },
@@ -487,9 +519,9 @@ export const impossibleList: ImpossibleCategory[] = [
 // ─── Stats strip ─────────────────────────────────────────────────────────────
 
 export const stats = [
-  { label: "GitHub Repos", value: "50+" },
+  { label: "Public repos", value: "90+" },
   { label: "Hackathons", value: "5+" },
-  { label: "Languages Spoken", value: "3" },
-  { label: "Projects / 12 mo.", value: "12" },
-  { label: "Community Members", value: "100+" },
+  { label: "Btrust rank", value: "11th" },
+  { label: "Apps in Luganda", value: "3" },
+  { label: "Languages spoken", value: "3" },
 ];

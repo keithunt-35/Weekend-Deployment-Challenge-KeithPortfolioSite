@@ -3,6 +3,7 @@ import { siteConfig } from "@/data";
 const LINKS = [
   { label: "GitHub",  href: siteConfig.github },
   { label: "X",       href: siteConfig.twitter },
+  { label: "LinkedIn", href: siteConfig.linkedin },
   { label: "Email",   href: `mailto:${siteConfig.email}` },
 ];
 

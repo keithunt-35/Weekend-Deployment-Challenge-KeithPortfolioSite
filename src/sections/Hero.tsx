@@ -5,7 +5,7 @@ import { ArrowDown } from "lucide-react";
 import { siteConfig } from "@/data";
 import PhotoFrame from "@/components/ui/PhotoFrame";
 
-const ROLES = ["Web3 engineer", "IoT builder", "ML explorer", "Full-stack dev"];
+const ROLES = ["Android developer", "Flutter builder", "Bitcoin tinkerer", "AI for Luganda", "Full-stack dev"];
 
 export default function Hero() {
   const [idx, setIdx]           = useState(0);

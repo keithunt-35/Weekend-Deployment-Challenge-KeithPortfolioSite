@@ -5,7 +5,7 @@ import { projects } from "@/data";
 import type { Project } from "@/data";
 import EmptyState from "@/components/ui/EmptyState";
 
-const FILTERS = ["All", "Web3", "IoT", "Full-Stack", "Open Source", "Cloud"] as const;
+const FILTERS = ["All", "Mobile", "AI", "Bitcoin", "Full-Stack", "Hackathon"] as const;
 type Filter = (typeof FILTERS)[number];
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
@@ -42,6 +42,10 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           {/* Summary */}
           <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-mute">
             {project.summary}
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-mute">
+            <span className="font-mono uppercase tracking-wider text-clay">Role</span>{" "}
+            {project.role}
           </p>
 
           {/* Problem / Fix / Result — hidden on mobile, shown from sm */}
@@ -117,12 +121,9 @@ export default function Projects() {
 
   const visible = useMemo(() => {
     if (filter === "All") return projects;
-    const q = filter.toLowerCase();
-    return projects.filter(
-      (p) =>
-        p.tags.some((t) => t.toLowerCase().includes(q)) ||
-        p.stack.some((s) => s.toLowerCase().includes(q)),
-    );
+    // Exact tag match: substring matching on the stack gave false hits
+    // (e.g. "AI" matched "Tailwind").
+    return projects.filter((p) => p.tags.includes(filter));
   }, [filter]);
 
   return (
@@ -130,7 +131,7 @@ export default function Projects() {
       <p className="section-label">03 — Work</p>
       <h2 className="section-heading">Shipped, not hypothetical</h2>
       <p className="section-sub">
-        Experiments, lab pieces, and tools I actually put in front of people.
+        Capstones, hackathon builds, and talk demos. Every one links to its code.
       </p>
 
       {/* Filter chips */}
@@ -192,7 +193,7 @@ export default function Projects() {
         rel="noopener noreferrer"
         className="btn-secondary mt-10 inline-flex"
       >
-        All 50+ repos on GitHub ↗
+        All 90+ repos on GitHub ↗
       </a>
     </section>
   );
