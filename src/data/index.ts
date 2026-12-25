@@ -43,7 +43,7 @@ export const socials: Social[] = [
   // Discord: use https://discord.com/users/<your numeric user ID> or a server invite
   { key: "discord",   label: "Discord",   handle: "Message me",    href: "https://discord.com/users/1203694228161429594" },
   { key: "pinterest", label: "Pinterest", handle: "",              href: "" },
-  { key: "reddit",    label: "Reddit",    handle: "",              href: "" },
+  { key: "reddit",    label: "Reddit",    handle: "u/keithunt_35", href: "https://www.reddit.com/user/keithunt_35/" },
   { key: "instagram", label: "Instagram", handle: "",              href: "" },
   { key: "tiktok",    label: "TikTok",    handle: "",              href: "" },
   { key: "email",     label: "Email",     handle: siteConfig.email, href: `mailto:${siteConfig.email}` },
