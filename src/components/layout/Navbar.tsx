@@ -11,15 +11,12 @@ const NAV = [
   { label: "Contact",  href: "#contact" },
 ];
 
-function scrollTo(href: string) {
-  document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-}
-
 export default function Navbar() {
   const [open, setOpen]           = useState(false);
   const [scrolled, setScrolled]   = useState(false);
   const [active, setActive]       = useState("");
   const drawerRef                 = useRef<HTMLDivElement>(null);
+  const toggleRef                 = useRef<HTMLButtonElement>(null);
 
   /* ── Scroll-aware: shrink border + active section tracker ── */
   useEffect(() => {
@@ -42,10 +39,21 @@ export default function Navbar() {
   useEffect(() => {
     if (!open) return;
     const handler = (e: MouseEvent) => {
-      if (!drawerRef.current?.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      // Ignore the hamburger itself, otherwise it closes and instantly reopens
+      if (toggleRef.current?.contains(target)) return;
+      if (!drawerRef.current?.contains(target)) setOpen(false);
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
+  }, [open]);
+
+  /* ── Close drawer with Escape ── */
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   /* ── Trap scroll while mobile menu is open ── */
@@ -54,7 +62,9 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  const handle = (href: string) => { setOpen(false); scrollTo(href); };
+  /* Links are real anchors (crawlable, middle-clickable); CSS handles the
+     smooth scroll. We only need to close the mobile drawer. */
+  const close = () => setOpen(false);
 
   return (
     <header
@@ -83,8 +93,8 @@ export default function Navbar() {
             const isActive = active === href;
             return (
               <li key={href}>
-                <button
-                  onClick={() => handle(href)}
+                <a
+                  href={href}
                   aria-current={isActive ? "location" : undefined}
                   className={`relative inline-flex min-h-[44px] items-center px-4 text-sm
                               transition-colors duration-120 focus-visible:outline-none
@@ -100,15 +110,15 @@ export default function Navbar() {
                                 ${isActive ? "opacity-100 scale-x-100" : "opacity-0 scale-x-0"}`}
                     style={{ transformOrigin: "left" }}
                   />
-                </button>
+                </a>
               </li>
             );
           })}
         </ul>
 
         {/* Hire me CTA */}
-        <button
-          onClick={() => handle("#contact")}
+        <a
+          href="#contact"
           className="hidden min-h-[44px] items-center bg-paper px-5 text-sm font-semibold
                      text-ink transition-[background-color,color,transform] duration-120
                      hover:bg-clay hover:text-paper active:scale-[0.97]
@@ -116,10 +126,11 @@ export default function Navbar() {
                      md:inline-flex"
         >
           Hire me
-        </button>
+        </a>
 
         {/* Mobile hamburger */}
         <button
+          ref={toggleRef}
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center
                      text-paper/80 transition-colors hover:text-paper
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper md:hidden"
@@ -148,8 +159,9 @@ export default function Navbar() {
               const isActive = active === href;
               return (
                 <li key={href}>
-                  <button
-                    onClick={() => handle(href)}
+                  <a
+                    href={href}
+                    onClick={close}
                     aria-current={isActive ? "location" : undefined}
                     className={`flex min-h-[52px] w-full items-center justify-between
                                 border-b border-paper/8 text-base font-medium
@@ -160,20 +172,21 @@ export default function Navbar() {
                     {isActive && (
                       <span className="h-1.5 w-1.5 rounded-full bg-clay" aria-hidden />
                     )}
-                  </button>
+                  </a>
                 </li>
               );
             })}
           </ul>
-          <button
-            onClick={() => handle("#contact")}
+          <a
+            href="#contact"
+            onClick={close}
             className="mt-6 flex min-h-[52px] w-full items-center justify-center
                        bg-paper text-sm font-semibold text-ink
                        transition-[background-color,color] duration-120
                        hover:bg-clay hover:text-paper active:scale-[0.97]"
           >
             Hire me
-          </button>
+          </a>
         </div>
       )}
     </header>

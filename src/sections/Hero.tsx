@@ -11,8 +11,18 @@ export default function Hero() {
   const [idx, setIdx]           = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (reduceMotion) return;
     const word = ROLES[idx];
     let t: ReturnType<typeof setTimeout>;
     if (!deleting && displayed.length < word.length) {
@@ -26,10 +36,7 @@ export default function Hero() {
       setIdx((i) => (i + 1) % ROLES.length);
     }
     return () => clearTimeout(t);
-  }, [displayed, deleting, idx]);
-
-  const go = (id: string) =>
-    document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+  }, [displayed, deleting, idx, reduceMotion]);
 
   return (
     <section
@@ -59,6 +66,17 @@ export default function Hero() {
 
           {/* ── Left: all text ── */}
           <div className="flex-1">
+            {/* Small headshot on phones and tablets; the large one shows from lg */}
+            <div className="mb-8 w-24 sm:w-28 lg:hidden">
+              <PhotoFrame
+                src="/keith.jpg"
+                alt="Keith Tugume"
+                aspectClass="aspect-square"
+                sizes="112px"
+                priority
+              />
+            </div>
+
             {/* Eyebrow */}
             <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-paper/40">
               Kampala · Makerere · Open to work
@@ -77,27 +95,29 @@ export default function Hero() {
               {siteConfig.pitch}
             </p>
 
-            {/* Typewriter role */}
+            {/* Typewriter role. Screen readers get the full list once instead
+                of every keystroke; reduced-motion users get static text. */}
             <p className="mt-6 font-mono text-sm text-paper/40">
               Keith Tugume ·{" "}
-              <span className="text-paper/80">
-                {displayed}
-                <span className="animate-blink" aria-hidden>▌</span>
+              <span className="sr-only">{ROLES.join(", ")}</span>
+              <span className="text-paper/80" aria-hidden>
+                {reduceMotion ? ROLES.join(" · ") : displayed}
+                {!reduceMotion && <span className="animate-blink">▌</span>}
               </span>
             </p>
 
             {/* CTAs */}
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <button onClick={() => go("#projects")} className="btn-primary">
+              <a href="#projects" className="btn-primary">
                 See the work
-              </button>
-              <button
-                onClick={() => go("#about")}
+              </a>
+              <a
+                href="#about"
                 className="btn-secondary border-paper/30 text-paper
                            hover:border-paper hover:bg-paper hover:text-ink"
               >
                 Read the story
-              </button>
+              </a>
               <a
                 href={siteConfig.github}
                 target="_blank"
@@ -129,8 +149,8 @@ export default function Hero() {
       </div>
 
       {/* Scroll nudge */}
-      <button
-        onClick={() => go("#about")}
+      <a
+        href="#about"
         aria-label="Scroll to story"
         className="absolute bottom-8 right-6 inline-flex min-h-[44px] min-w-[44px]
                    items-center justify-center text-paper/30
@@ -139,7 +159,7 @@ export default function Hero() {
                    sm:right-8"
       >
         <ArrowDown size={18} strokeWidth={1.5} />
-      </button>
+      </a>
     </section>
   );
 }

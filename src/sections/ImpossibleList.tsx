@@ -47,7 +47,7 @@ export default function ImpossibleList() {
               {category.items.map((item) => (
                 <li
                   key={item.text}
-                  className="flex items-start gap-3 border-b border-line py-3
+                  className="group flex items-start gap-3 border-b border-line py-3
                              transition-colors duration-120 hover:bg-ink/[0.025]"
                 >
                   {/* Checkbox-style indicator — 20×20 touch area */}

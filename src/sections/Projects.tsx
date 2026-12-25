@@ -136,14 +136,14 @@ export default function Projects() {
       {/* Filter chips */}
       <div
         className="mt-8 flex gap-2 overflow-x-auto pb-1"
-        role="tablist"
+        role="group"
         aria-label="Filter projects by category"
       >
         {FILTERS.map((f) => (
           <button
             key={f}
-            role="tab"
-            aria-selected={filter === f}
+            type="button"
+            aria-pressed={filter === f}
             onClick={() => setFilter(f)}
             className={`chip shrink-0 ${filter === f ? "chip-active" : ""}`}
           >
@@ -155,7 +155,7 @@ export default function Projects() {
       {/* Project list */}
       <div
         className="mt-3 border-t border-ink"
-        role="tabpanel"
+        aria-live="polite"
         aria-label={`${filter} projects`}
       >
         {visible.length === 0 ? (
