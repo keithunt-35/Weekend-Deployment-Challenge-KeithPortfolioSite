@@ -7,6 +7,8 @@ import PhotoFrame from "@/components/ui/PhotoFrame";
 import { SocialIconRow } from "@/components/ui/SocialLinks";
 
 const ROLES = [
+  "IoT builder",
+  "C++ developer",
   "Android developer",
   "GDG on Campus lead",
   "BitDevs Kampala co-organizer",

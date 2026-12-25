@@ -12,7 +12,7 @@ export const siteConfig = {
   role: "Software Engineering Student",
   tagline: "Building the Tech Africa Deserves — One Line at a Time.",
   pitch:
-    "I build Android and Flutter apps, Bitcoin tools, and AI that understands Luganda and Swahili. Third-year Software Engineering student at Makerere University, lead of GDG on Campus Makerere, co-organizer of BitDevs Kampala and vice president of the Makerere Legal Tech Club. Off the keyboard: tennis and golf.",
+    "IoT is my biggest interest: I build connected devices in C++, plus Android and Flutter apps, Bitcoin tools, and AI that understands Luganda and Swahili. Third-year Software Engineering student at Makerere University, lead of GDG on Campus Makerere, co-organizer of BitDevs Kampala and vice president of the Makerere Legal Tech Club. Off the keyboard: tennis and golf.",
   location: "Kampala, Uganda",
   email: "keithunt35@duck.com",
   github: "https://github.com/keithunt-35",
@@ -71,9 +71,14 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   {
     label: "Programming Languages",
-    blurb: "What I write in most weeks, from Android apps to AI scripts.",
+    blurb: "What I write in most weeks, from C++ firmware to Android apps and AI scripts.",
     icon: "code",
     skills: [
+      {
+        name: "C++",
+        level: "Advanced",
+        notes: "Firmware for Arduino and ESP32, data structures and algorithms, the Exercism C++ track",
+      },
       {
         name: "Kotlin",
         level: "Advanced",
@@ -104,13 +109,23 @@ export const skillGroups: SkillGroup[] = [
         level: "Intermediate",
         notes: "Laravel and plain-PHP web systems from Emerging Web Technologies coursework",
       },
+      {
+        name: "Rust",
+        level: "Familiar",
+        notes: "Learning through Rust School; first Stellar smart contracts",
+      },
     ],
   },
   {
     label: "Specializations",
-    blurb: "The kinds of problems I go looking for.",
+    blurb: "The kinds of problems I go looking for. IoT most of all.",
     icon: "layers",
     skills: [
+      {
+        name: "IoT & Embedded",
+        level: "Intermediate",
+        notes: "My biggest interest: ESP32 and Arduino sensor nodes in C++ and MicroPython, MQTT pipelines, and Africa's Talking SMS / USSD for devices in the field",
+      },
       {
         name: "Android",
         level: "Advanced",
@@ -135,11 +150,6 @@ export const skillGroups: SkillGroup[] = [
         name: "Full-Stack Web",
         level: "Advanced",
         notes: "React and Next.js frontends, REST APIs, Laravel, PostgreSQL and MySQL, Vercel and Amplify",
-      },
-      {
-        name: "IoT & Embedded",
-        level: "Intermediate",
-        notes: "Arduino and ESP32 sensor work, Africa's Talking APIs for SMS and USSD",
       },
     ],
   },

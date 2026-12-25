@@ -13,7 +13,9 @@ const FACTS = [
 ] as const;
 
 const NOW = [
+  "Building IoT projects in C++ on ESP32 and Arduino",
   "Getting MUKLadder ready for the whole tennis club",
+  "Learning Rust",
   "Going deeper on Bitcoin and Lightning",
   "Building AI tools that explain things in Luganda",
   "Leading GDG on Campus Makerere and co-organizing BitDevs Kampala",
@@ -42,9 +44,12 @@ export default function About() {
             I&apos;m in my third year of a{" "}
             <span className="text-ink">BSc in Software Engineering at Makerere COCIS</span>,
             working the edges:{" "}
+            <span className="text-ink">IoT</span> first, then{" "}
             <span className="text-ink">mobile</span>,{" "}
             <span className="text-ink">Bitcoin</span>, and{" "}
-            <span className="text-ink">applied AI</span>. Lately that means Android apps that
+            <span className="text-ink">applied AI</span>. Hardware that talks to the cloud is
+            what I get most excited about, and C++ is my home language for it. Lately that also
+            means Android apps that
             keep working offline, a Flutter app that runs our tennis ladder, and AI that reads
             a medicine label back to you in Luganda. Most of my GitHub repos started at one of
             10+ hackathons, many of them at Africa&apos;s Talking, most recently the JLOS
