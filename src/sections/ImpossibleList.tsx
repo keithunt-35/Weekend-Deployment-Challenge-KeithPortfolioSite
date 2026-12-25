@@ -8,7 +8,7 @@ export default function ImpossibleList() {
 
   return (
     <section id="impossible-list" className="section-container border-t border-line">
-      <p className="section-label">06 — Ambition</p>
+      <p className="section-label">07 — Ambition</p>
       <h2 className="section-heading">The impossible list</h2>
       <p className="section-sub">
         Not a bucket list. Targets that still sting a little. Updated when one gets

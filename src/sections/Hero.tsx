@@ -10,6 +10,8 @@ const ROLES = [
   "Android developer",
   "GDG on Campus lead",
   "BitDevs Kampala co-organizer",
+  "Legal Tech Club VP",
+  "10+ hackathons",
   "AI for Luganda",
   "Tennis & golf",
 ];

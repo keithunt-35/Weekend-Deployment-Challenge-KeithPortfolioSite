@@ -1,9 +1,9 @@
-import { achievements } from "@/data";
+import { achievements, certifications, certificationsUrl } from "@/data";
 
 export default function Achievements() {
   return (
     <section id="achievements" className="section-container border-t border-line">
-      <p className="section-label">05 — Proof</p>
+      <p className="section-label">06 — Proof</p>
       <h2 className="section-heading">Worth mentioning</h2>
       <p className="section-sub">Where there&apos;s a public record, the row links to it.</p>
 
@@ -30,6 +30,43 @@ export default function Achievements() {
           </li>
         ))}
       </ul>
+
+      {/* Certifications */}
+      <div className="mt-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h3 className="font-display text-[1.625rem] font-semibold text-ink">Certifications</h3>
+          <a
+            href={certificationsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center text-sm font-medium text-ink
+                       underline-offset-4 hover:text-clay hover:underline"
+          >
+            All on LinkedIn ↗
+          </a>
+        </div>
+
+        <div className="mt-6 grid gap-x-10 gap-y-10 border-t border-ink pt-8 md:grid-cols-2">
+          {certifications.map((g) => (
+            <div key={g.label}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-clay">
+                {g.label}
+              </p>
+              <ul className="mt-3 divide-y divide-line">
+                {g.items.map((c) => (
+                  <li key={c.name} className="flex items-baseline justify-between gap-4 py-3">
+                    <span>
+                      <span className="block text-sm font-medium text-ink">{c.name}</span>
+                      <span className="mt-0.5 block text-xs text-mute">{c.issuer}</span>
+                    </span>
+                    <span className="shrink-0 font-mono text-[11px] text-mute">{c.year}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

@@ -97,6 +97,7 @@ const personJsonLd = {
   memberOf: [
     { "@type": "Organization", name: "GDG on Campus Makerere University" },
     { "@type": "Organization", name: "BitDevs Kampala" },
+    { "@type": "Organization", name: "Makerere Legal Tech Club" },
   ],
   knowsAbout: ["Android", "Flutter", "Firebase", "Bitcoin", "Generative AI", "Full-stack web"],
   sameAs: activeSocials.filter((s) => s.key !== "email").map((s) => s.href),

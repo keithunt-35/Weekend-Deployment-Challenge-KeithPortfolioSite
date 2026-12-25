@@ -7,7 +7,8 @@ const FACTS = [
   ["School",    "Makerere University"],
   ["Languages", "English · Runyoro · Luganda"],
   ["Community", "Lead, GDG on Campus Makerere"],
-  ["Sport",     "Tennis (assistant captain) · Golf"],
+  ["Club",      "VP, Makerere Legal Tech Club"],
+  ["Sport",     "Tennis (assistant captain) · Golf · Squash"],
   ["Email",     "keithunt35@duck.com"],
 ] as const;
 
@@ -16,6 +17,7 @@ const NOW = [
   "Going deeper on Bitcoin and Lightning",
   "Building AI tools that explain things in Luganda",
   "Leading GDG on Campus Makerere and co-organizing BitDevs Kampala",
+  "Building tech for justice with the Makerere Legal Tech Club",
   "Playing tennis and golf",
 ];
 
@@ -44,8 +46,9 @@ export default function About() {
             <span className="text-ink">Bitcoin</span>, and{" "}
             <span className="text-ink">applied AI</span>. Lately that means Android apps that
             keep working offline, a Flutter app that runs our tennis ladder, and AI that reads
-            a medicine label back to you in Luganda. More than ten hackathons taught me to
-            ship something working by the deadline.
+            a medicine label back to you in Luganda. Most of my GitHub repos started at one of
+            10+ hackathons, many of them at Africa&apos;s Talking, most recently the JLOS
+            hackathon with a case-tracking project.
           </p>
           <p>
             Before that came the IoT-ra Lab internship: embedded hardware, hackathons, and more
@@ -54,10 +57,12 @@ export default function About() {
             April 2026 Mastering Bitcoin cohort.
           </p>
           <p>
-            I lead <span className="text-ink">GDG on Campus Makerere University</span> and
-            co-organize <span className="text-ink">BitDevs Kampala</span>. Mostly that means
-            getting people in a room and proving Merkle trees and smart contracts aren&apos;t
-            magic tricks. Off the keyboard I&apos;m assistant captain of the Makerere tennis
+            I lead <span className="text-ink">GDG on Campus Makerere University</span> (after
+            a year as its community manager), co-organize{" "}
+            <span className="text-ink">BitDevs Kampala</span>, and serve as vice president of
+            the <span className="text-ink">Makerere Legal Tech Club</span>. I&apos;ve helped
+            put together some of Uganda&apos;s key tech conferences and plenty of smaller
+            meetups, mostly from behind the scenes. Off the keyboard I&apos;m assistant captain of the Makerere tennis
             team, and you&apos;ll find me on the golf course too. Some of the swings are{" "}
             <a
               href={siteConfig.youtube}

@@ -6,6 +6,7 @@
  */
 import { Linkedin, Mail } from "lucide-react";
 import {
+  siDevdotto,
   siDiscord,
   siGithub,
   siInstagram,
@@ -21,6 +22,7 @@ const BRAND_PATHS: Partial<Record<SocialKey, string>> = {
   github: siGithub.path,
   x: siX.path,
   youtube: siYoutube.path,
+  devto: siDevdotto.path,
   discord: siDiscord.path,
   pinterest: siPinterest.path,
   reddit: siReddit.path,

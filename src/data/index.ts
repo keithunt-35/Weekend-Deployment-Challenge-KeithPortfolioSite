@@ -12,7 +12,7 @@ export const siteConfig = {
   role: "Software Engineering Student",
   tagline: "Building the Tech Africa Deserves — One Line at a Time.",
   pitch:
-    "I build Android and Flutter apps, Bitcoin tools, and AI that understands Luganda and Swahili. Third-year Software Engineering student at Makerere University, lead of GDG on Campus Makerere and co-organizer of BitDevs Kampala. Off the keyboard: tennis and golf.",
+    "I build Android and Flutter apps, Bitcoin tools, and AI that understands Luganda and Swahili. Third-year Software Engineering student at Makerere University, lead of GDG on Campus Makerere, co-organizer of BitDevs Kampala and vice president of the Makerere Legal Tech Club. Off the keyboard: tennis and golf.",
   location: "Kampala, Uganda",
   email: "keithunt35@duck.com",
   github: "https://github.com/keithunt-35",
@@ -29,7 +29,7 @@ export const siteConfig = {
 // hidden, so filling one in is all it takes to publish it.
 
 export type SocialKey =
-  | "github" | "linkedin" | "x" | "youtube" | "discord"
+  | "github" | "linkedin" | "x" | "youtube" | "devto" | "discord"
   | "pinterest" | "reddit" | "instagram" | "tiktok" | "email";
 
 export type Social = { key: SocialKey; label: string; handle: string; href: string };
@@ -39,6 +39,7 @@ export const socials: Social[] = [
   { key: "linkedin",  label: "LinkedIn",  handle: "keithunt35",    href: siteConfig.linkedin },
   { key: "x",         label: "X",         handle: "@keithunt_35",  href: siteConfig.twitter },
   { key: "youtube",   label: "YouTube",   handle: "@keithunt_35",  href: siteConfig.youtube },
+  { key: "devto",     label: "DEV",       handle: "keithunt35",    href: "https://dev.to/keithunt35" },
   // Discord: use https://discord.com/users/<your numeric user ID> or a server invite
   { key: "discord",   label: "Discord",   handle: "",              href: "" },
   { key: "pinterest", label: "Pinterest", handle: "",              href: "" },
@@ -260,20 +261,20 @@ export const projects: Project[] = [
   },
   {
     slug: "crisis-desk-mobile",
-    title: "Crisis Desk Mobile",
+    title: "Crisis Desk",
     year: "2026",
-    status: "Android · In development",
-    stack: ["Kotlin", "Jetpack Compose", "Hilt", "Cloud Firestore", "FCM", "MVVM"],
-    tags: ["Mobile"],
+    status: "Android + Web · In development",
+    stack: ["Kotlin", "Jetpack Compose", "Next.js", "Hilt", "Cloud Firestore", "FCM"],
+    tags: ["Mobile", "Full-Stack"],
     summary:
-      "A field-staff app for event incident command: log an incident in under 20 seconds and see it on the command dashboard instantly.",
+      "An incident command center for live events: field staff log problems on Android in under 20 seconds, and leads assign and track them on a live Next.js dashboard.",
     problem:
       "During live events, staff report problems over radio and chat. Incidents get lost, duplicated or stuck without an owner.",
-    role: "Solo Android developer.",
+    role: "Solo developer: Android app and web command center.",
     solution:
       "Category chips and colour-coded severity for fast logging, Firestore snapshot listeners for real-time sync, offline disk caching for basements and dead zones, role-aware task views, and FCM push alerts to lock screens.",
-    outcome: "Native Android client for an Event Emergency Room and Incident Command Center.",
-    repoUrl: "https://github.com/keithunt-35/crisisDeskMobile",
+    outcome: "Android app plus a web command center for event leads and supervisors.",
+    repoUrl: "https://github.com/keithunt-35/studious-funicular",
     featured: true,
   },
   {
@@ -345,37 +346,30 @@ export type TimelineItem = {
 
 export const timeline: TimelineItem[] = [
   {
-    id: "makerere",
-    type: "education",
-    title: "BSc Software Engineering",
-    org: "Makerere University — COCIS",
-    location: "Kampala, Uganda",
-    period: "2023 – Present",
-    bullets: [
-      "Expected to graduate in 2027",
-      "Capstone: MUKLadder, the tennis ladder app for the university club (BSE 3106)",
-      "Active in GDG on Campus, Web3 Club and the campus open-source community",
-    ],
-    tags: [
-      "Data Structures & Algorithms",
-      "Mobile Programming",
-      "Emerging Web Technologies",
-      "Data Science",
-      "Embedded Systems",
-    ],
-  },
-  {
-    id: "gdg",
+    id: "gdg-lead",
     type: "community",
     title: "Lead",
     org: "GDG on Campus Makerere University",
     location: "Kampala, Uganda",
-    period: "2023 – Present",
+    period: "Jun 2026 – Present",
     bullets: [
       "Lead the chapter: its organising team, event calendar and partnerships at COCIS",
-      "Chapter events include the Build with AI 2026 series, a Build with AI hackathon and the Pre-DevFest Kampala info session",
-      "Started as community manager running talks, workshops and study jams",
+      "Ran the Pre-DevFest Kampala info session and Hacktoberfest HackDay Kampala with MLH (2026)",
     ],
+    tags: ["Event planning", "Partnerships", "Team leadership"],
+  },
+  {
+    id: "legal-tech",
+    type: "community",
+    title: "Vice President",
+    org: "Makerere Legal Tech Club",
+    location: "Makerere University",
+    period: "Jul 2025 – Present",
+    bullets: [
+      "Help lead the club where law students and engineers build technology for justice",
+      "Built a case-tracking project at the JLOS hackathon",
+    ],
+    tags: ["Legal technology", "Data privacy", "Internet security"],
   },
   {
     id: "bitdevs",
@@ -386,8 +380,41 @@ export const timeline: TimelineItem[] = [
     period: "2025 – Present",
     bullets: [
       "Help run Kampala's Bitcoin developer meetup, a Socratic seminar on Bitcoin research and open-source work",
+      "Hosted sessions at Africa's Talking Uganda, including the June 2025 meetup",
       "Built the interactive Merkle tree and SPV visualizer for the May 2026 session",
-      "Presented an sCrypt on-chain voting app at Blockchain DevFest Kampala 2025",
+    ],
+  },
+  {
+    id: "gdg-cm",
+    type: "community",
+    title: "Community Manager",
+    org: "GDG on Campus Makerere University",
+    location: "Kampala, Uganda",
+    period: "2025 – Aug 2026",
+    bullets: [
+      "Ran the chapter's talks, workshops and study jams, mostly behind the scenes",
+      "Part of the team behind the Build with AI 2026 series and hackathon",
+      "Handled event communications and the chapter's GitHub org",
+    ],
+  },
+  {
+    id: "makerere",
+    type: "education",
+    title: "BSc Software Engineering",
+    org: "Makerere University — COCIS",
+    location: "Kampala, Uganda",
+    period: "2023 – Present",
+    bullets: [
+      "Expected to graduate in 2027",
+      "Capstone: MUKLadder, the tennis ladder app for the university club (BSE 3106)",
+      "Clubs: tennis, badminton, swimming and GDG on Campus",
+    ],
+    tags: [
+      "Data Structures & Algorithms",
+      "Mobile Programming",
+      "Emerging Web Technologies",
+      "Data Science",
+      "Embedded Systems",
     ],
   },
   {
@@ -425,9 +452,9 @@ export const timeline: TimelineItem[] = [
     bullets: [
       "Developed firmware for sensor nodes in MicroPython and C",
       "Built data pipelines from devices to dashboards over MQTT",
-      "Took part in hardware hackathons, including an overnight fix-or-fail session",
+      "Completed the lab's machine learning training",
     ],
-    tags: ["ESP32", "Arduino", "MicroPython", "C", "MQTT"],
+    tags: ["ESP32", "Arduino", "MicroPython", "C", "MQTT", "Machine learning"],
   },
   {
     id: "tennis-captain",
@@ -440,8 +467,68 @@ export const timeline: TimelineItem[] = [
       "Help run scheduling, rankings and match logistics for the club ladder",
       "Represent the club in inter-university competitions",
       "Building MUKLadder to replace the WhatsApp-and-spreadsheet ladder",
-      "Also on the golf course; some rounds are on my YouTube",
     ],
+    tags: ["Tennis", "Golf", "Squash"],
+  },
+  {
+    id: "mandela",
+    type: "education",
+    title: "A-Level: PEM / ICT",
+    org: "Mandela Secondary School, Hoima",
+    location: "Hoima, Uganda",
+    period: "2021 – 2022",
+    bullets: ["Physics, Economics and Mathematics with ICT; graded 80%", "Played volleyball"],
+  },
+];
+
+// ─── Organizing (behind the scenes) ───────────────────────────────────────────
+
+export type OrganizedEvent = {
+  name: string;
+  host: string;
+  role: string;
+  year: string;
+  url?: string;
+};
+
+export const organizing: OrganizedEvent[] = [
+  {
+    name: "AI Fest 2026",
+    host: "GDG on Campus Makerere University",
+    role: "Co-organizer",
+    year: "2026",
+  },
+  {
+    name: "Hacktoberfest HackDay Kampala",
+    host: "Major League Hacking · GDG on Campus Makerere",
+    role: "Co-organizer and host",
+    year: "2026",
+  },
+  {
+    name: "Pre-DevFest Kampala info session",
+    host: "GDG on Campus Makerere University",
+    role: "Organizing team",
+    year: "2026",
+    url: "https://gdg.community.dev/events/details/google-gdg-on-campus-makerere-university-kampala-uganda-presents-pre-devfest-kampala-info-session/",
+  },
+  {
+    name: "Build with AI 2026 series & hackathon",
+    host: "GDG on Campus Makerere University",
+    role: "Organizing team",
+    year: "2026",
+    url: "https://gdg.community.dev/events/details/google-gdg-on-campus-makerere-university-kampala-uganda-presents-build-with-ai-hackathon/",
+  },
+  {
+    name: "BitDevs Kampala meetups",
+    host: "BitDevs Kampala · Africa's Talking Uganda",
+    role: "Co-organizer",
+    year: "2025 – Present",
+  },
+  {
+    name: "Web3 Club Makerere launch",
+    host: "Web3 Club Makerere",
+    role: "Community manager",
+    year: "2023",
   },
 ];
 
@@ -457,25 +544,30 @@ export type Achievement = {
 export const achievements: Achievement[] = [
   {
     title: "Lead — GDG on Campus Makerere University",
-    detail: "Running Google's developer community at COCIS",
-    year: "Present",
+    detail: "Running Google's developer community at COCIS since June 2026",
+    year: "2026",
     url: "https://gdg.community.dev/gdg-on-campus-makerere-university-kampala-uganda/",
+  },
+  {
+    title: "Vice President — Makerere Legal Tech Club",
+    detail: "Technology for law and justice",
+    year: "2025–Present",
   },
   {
     title: "Co-organizer — BitDevs Kampala",
     detail: "Bitcoin developer meetup in Kampala",
-    year: "Present",
+    year: "2025–Present",
   },
   {
     title: "10+ hackathons",
-    detail: "MLH, Africa's Talking, Google Build with AI, Gemma 4 and more",
+    detail: "Most of my GitHub repos started at one, many at Africa's Talking",
     year: "2024–2026",
+    url: "https://github.com/keithunt-35?tab=repositories",
   },
   {
-    title: "Btrust Mastering Bitcoin — 11th of 18",
-    detail: "April 2026 cohort, developers from 9 countries",
+    title: "JLOS hackathon — case-tracking project",
+    detail: "Justice, Law and Order Sector track",
     year: "2026",
-    url: "https://pathways.btrust.tech/graduates",
   },
   {
     title: "MLH Hack the Halls — Mukwano-Rafiki",
@@ -490,10 +582,33 @@ export const achievements: Achievement[] = [
     url: "https://github.com/keithunt-35/stunning-octo-carnival",
   },
   {
-    title: "BitDevs Kampala — Merkle tree visualizer",
-    detail: "Interactive demo for the May 2026 session",
+    title: "Africa's Talking AI agents hackathon",
+    detail: "AI agents over 2G channels",
     year: "2026",
-    url: "https://bitdevs-may-presentation-simulation.vercel.app",
+    url: "https://github.com/keithunt-35/AI-2G-AGENTS-AT-hack-2026-",
+  },
+  {
+    title: "Btrust Mastering Bitcoin — 11th of 18",
+    detail: "April 2026 cohort, developers from 9 countries",
+    year: "2026",
+    url: "https://pathways.btrust.tech/graduates",
+  },
+  {
+    title: "Blockbunch blockchain hackathon",
+    detail: "Remote team build",
+    year: "2025",
+  },
+  {
+    title: "Space & Aerospace hackathon — Flight Wellness Companion",
+    detail: "In-flight wellness app concept for Uganda Airlines",
+    year: "2025",
+    url: "https://github.com/keithunt-35/space-and-Aero-space-hackathon",
+  },
+  {
+    title: "Africa's Talking IoT Hardware Hackathon",
+    detail: "Hardware + SMS, USSD, Voice and Payments APIs, Kampala",
+    year: "2025",
+    url: "https://github.com/keithunt-35/iot-hardware-hack-at-AT",
   },
   {
     title: "Blockchain DevFest Kampala — speaker demo",
@@ -501,21 +616,52 @@ export const achievements: Achievement[] = [
     year: "2025",
   },
   {
-    title: "Africa's Talking IoT Hardware Hackathon",
-    detail: "Hardware + AT APIs, Kampala",
-    year: "2025",
-    url: "https://github.com/keithunt-35/iot-hardware-hack-at-AT",
-  },
-  {
     title: "Makerere Tennis — Assistant Captain",
-    detail: "Leadership role in the university club",
+    detail: "Plus golf, and the Makerere independence squash tournament (2025)",
     year: "2023–Present",
   },
+];
+
+// ─── Certifications (from LinkedIn) ───────────────────────────────────────────
+
+export type CertGroup = { label: string; items: { name: string; issuer: string; year: string }[] };
+
+export const certificationsUrl = "https://www.linkedin.com/in/keithunt35/details/certifications/";
+
+export const certifications: CertGroup[] = [
   {
-    title: "90+ public GitHub repos",
-    detail: "Coursework, hackathons, talks and side projects",
-    year: "Ongoing",
-    url: "https://github.com/keithunt-35",
+    label: "Bitcoin",
+    items: [
+      { name: "Mastering Bitcoin (11th of 18)", issuer: "Btrust Builders", year: "2026" },
+      { name: "Bitcoin Lightning Developer Bootcamp", issuer: "Hands-on: Lightning, Polar, Docker", year: "2026" },
+      { name: "Bitcoin Diploma SOS-029", issuer: "School of Satoshi", year: "2025" },
+    ],
+  },
+  {
+    label: "Cloud",
+    items: [
+      { name: "AWS Cloud Club Core Team", issuer: "Amazon Web Services", year: "2025" },
+      { name: "AWS Educate: Introduction to Generative AI", issuer: "Amazon Web Services", year: "2026" },
+    ],
+  },
+  {
+    label: "AI",
+    items: [
+      { name: "Claude 101 · Claude Code 101 · Claude Code in Action", issuer: "Anthropic", year: "2026" },
+      { name: "Building with the Claude API", issuer: "Anthropic", year: "2026" },
+      { name: "Model Context Protocol · Agent skills · Subagents", issuer: "Anthropic", year: "2026" },
+      { name: "AI Fluency: Framework & Foundations, for students, for educators", issuer: "Anthropic", year: "2026" },
+      { name: "Machine Learning training", issuer: "IoT-ra Lab", year: "2025" },
+    ],
+  },
+  {
+    label: "Security, robotics & hackathons",
+    items: [
+      { name: "ISC2 Candidate", issuer: "ISC2", year: "2026" },
+      { name: "Future Innovators · MATRIX Future Innovators Set", issuer: "World Robot Olympiad", year: "2026" },
+      { name: "Hacktoberfest HackDay 2026", issuer: "Major League Hacking", year: "2026" },
+      { name: "Blockchain hackathon", issuer: "Blockbunch", year: "2025" },
+    ],
   },
 ];
 
@@ -588,7 +734,7 @@ export const impossibleList: ImpossibleCategory[] = [
 export const stats = [
   { label: "Public repos", value: "90+" },
   { label: "Hackathons", value: "10+" },
+  { label: "Certifications", value: "20+" },
   { label: "Btrust rank", value: "11th" },
   { label: "Apps in Luganda", value: "3" },
-  { label: "Languages spoken", value: "3" },
 ];

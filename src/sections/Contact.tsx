@@ -145,7 +145,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section-container border-t border-line">
-      <p className="section-label">07 — Contact</p>
+      <p className="section-label">08 — Contact</p>
       <h2 className="section-heading">Let&apos;s build something</h2>
       <p className="section-sub">
         Internships, collabs, hackathon teams, hard problems. If it sits at the intersection
