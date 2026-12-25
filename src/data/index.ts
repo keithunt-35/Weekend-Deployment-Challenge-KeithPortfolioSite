@@ -3,6 +3,9 @@
 
 export const siteConfig = {
   name: "Keith Tugume",
+  // Canonical URL of this deployment (AWS Amplify). Used for SEO metadata,
+  // the sitemap, and social preview cards.
+  url: "https://main.d1h2b4dsagja3r.amplifyapp.com",
   role: "Software Engineering Student",
   tagline: "Building the Tech Africa Deserves — One Line at a Time.",
   pitch:
@@ -11,7 +14,7 @@ export const siteConfig = {
   email: "keithunt35@duck.com",
   github: "https://github.com/keithunt-35",
   twitter: "https://x.com/keithunt_35",
-  linkedin: "https://linkedin.com/in/keith-tugume",
+  linkedin: "https://www.linkedin.com/in/keithunt35",
   currentSite: "https://keiths-site-gamma.vercel.app",
   university: "Makerere University",
   degree: "BSc Software Engineering",

@@ -27,9 +27,10 @@ const config: Config = {
 
       /* ── Typography ──────────────────────────────────────────── */
       fontFamily: {
-        sans:    ["Inter", "system-ui", "sans-serif"],
-        display: ["Fraunces", "Georgia", "serif"],
-        mono:    ['"IBM Plex Mono"', "ui-monospace", "monospace"],
+        // Variables are injected by next/font in src/app/layout.tsx
+        sans:    ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
+        mono:    ["var(--font-plex-mono)", "ui-monospace", "monospace"],
       },
 
       /* ── 4-px grid spacing extras ────────────────────────────── */

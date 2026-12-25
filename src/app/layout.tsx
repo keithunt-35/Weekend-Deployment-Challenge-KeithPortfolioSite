@@ -1,52 +1,74 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { siteConfig } from "@/data";
+
+/* Self-hosted at build time by next/font: no render-blocking request to
+   Google Fonts and no layout shift while fonts load. */
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-plex-mono",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const TITLE = "Keith Tugume — Software Engineer · Mobile, Bitcoin & AI · Kampala, Uganda";
+const DESCRIPTION =
+  "Keith Tugume is a software engineering student at Makerere University building Android and Flutter apps, Bitcoin tools, and AI that speaks Luganda and Swahili. Open to internships and collaborations.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://keiths-site-gamma.vercel.app"),
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Keith Tugume — Software Engineer, Web3 & IoT Developer · Kampala, Uganda",
+    default: TITLE,
     template: "%s · Keith Tugume",
   },
-  description:
-    "Keith Tugume is a software engineering student at Makerere University building at the intersection of Web3, IoT, and machine learning. Open to internships, collabs, and ambitious projects.",
+  description: DESCRIPTION,
   keywords: [
     "Keith Tugume",
+    "Tugume Keith",
+    "keithunt-35",
     "Software Engineer Uganda",
-    "Web3 developer Uganda",
-    "IoT developer Makerere",
-    "Blockchain developer Africa",
-    "Full-stack developer Kampala",
-    "Next.js portfolio",
-    "Smart contract developer East Africa",
+    "Makerere University software engineering",
+    "Android developer Kampala",
+    "Flutter developer Uganda",
+    "Bitcoin developer Africa",
+    "Btrust Builders",
+    "Luganda AI",
   ],
-  authors: [{ name: "Keith Tugume", url: "https://github.com/keithunt-35" }],
+  authors: [{ name: "Keith Tugume", url: siteConfig.github }],
   creator: "Keith Tugume",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Keith Tugume",
     locale: "en_US",
-    url: "https://keiths-site-gamma.vercel.app",
-    title: "Keith Tugume — Software Engineer, Web3 & IoT Developer · Kampala, Uganda",
+    url: "/",
+    title: TITLE,
     description:
-      "Building at the intersection of Web3, IoT, and machine learning. BSc Software Engineering student at Makerere University, Uganda.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Keith Tugume — Software Engineer",
-      },
-    ],
+      "Mobile apps, Bitcoin tools, and AI for East African languages. BSc Software Engineering student at Makerere University, Kampala.",
   },
   twitter: {
     card: "summary_large_image",
     creator: "@keithunt_35",
-    title: "Keith Tugume — Software Engineer, Web3 & IoT Developer",
+    title: "Keith Tugume — Software Engineer · Mobile, Bitcoin & AI",
     description:
-      "Building the tech Africa deserves. Web3 · IoT · ML · Full-Stack. Kampala, Uganda 🇺🇬",
-    images: ["/og-image.png"],
+      "Building the tech Africa deserves. Android · Flutter · Bitcoin · AI. Kampala, Uganda 🇺🇬",
   },
   robots: {
     index: true,
@@ -55,15 +77,45 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#12110f",
+};
+
+/* Structured data so search engines can show a rich result for Keith. */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Keith Tugume",
+  alternateName: "Tugume Keith",
+  url: siteConfig.url,
+  image: `${siteConfig.url}/keith.jpg`,
+  jobTitle: "Software Engineering Student",
+  address: { "@type": "PostalAddress", addressLocality: "Kampala", addressCountry: "UG" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Makerere University" },
+  knowsAbout: ["Android", "Flutter", "Firebase", "Bitcoin", "Generative AI", "Full-stack web"],
+  sameAs: [siteConfig.github, siteConfig.twitter, siteConfig.linkedin],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-      </head>
+    <html
+      lang="en"
+      className={`scroll-smooth ${fraunces.variable} ${plexMono.variable} ${inter.variable}`}
+    >
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]
+                     focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-ink"
+        >
+          Skip to content
+        </a>
         <Navbar />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

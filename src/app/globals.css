@@ -1,6 +1,4 @@
-/* ── Fonts must be first ──────────────────────────────────────────────────── */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap");
-
+/* Fonts are loaded with next/font in src/app/layout.tsx */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -42,7 +40,7 @@
   body {
     background-color: rgb(var(--paper));
     color: rgb(var(--ink));
-    font-family: Inter, system-ui, sans-serif;
+    font-family: var(--font-inter), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     /* clamp base font size so it never goes below 15 px */
