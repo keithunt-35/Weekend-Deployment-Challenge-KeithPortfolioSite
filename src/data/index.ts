@@ -405,7 +405,7 @@ export const timeline: TimelineItem[] = [
     location: "Kampala, Uganda",
     period: "2023 – Present",
     bullets: [
-      "Expected to graduate in 2027",
+      "Expected to graduate in 2029",
       "Capstone: MUKLadder, the tennis ladder app for the university club (BSE 3106)",
       "Clubs: tennis, badminton, swimming and GDG on Campus",
     ],
