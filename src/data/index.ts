@@ -9,10 +9,11 @@ export const siteConfig = {
   // Canonical URL of this deployment (AWS Amplify). Used for SEO metadata,
   // the sitemap, and social preview cards.
   url: "https://main.d1h2b4dsagja3r.amplifyapp.com",
-  role: "Software Engineering Student",
+  role: "Co-founder & CEO, Nakai Technologies",
+  company: "Nakai Technologies",
   tagline: "Building the Tech Africa Deserves — One Line at a Time.",
   pitch:
-    "IoT is my biggest interest: I build connected devices in C++, plus Android and Flutter apps, Bitcoin tools, and AI that understands Luganda and Swahili. Third-year Software Engineering student at Makerere University, lead of GDG on Campus Makerere, co-organizer of BitDevs Kampala and vice president of the Makerere Legal Tech Club. Off the keyboard: tennis and golf.",
+    "IoT is my biggest interest: I build connected devices in C++, plus Android and Flutter apps, Bitcoin tools, and AI that understands Luganda and Swahili. Co-founder and CEO of Nakai Technologies, third-year Software Engineering student at Makerere University, lead of GDG on Campus Makerere, co-organizer of BitDevs Kampala and vice president of the Makerere Legal Tech Club. Off the keyboard: tennis and golf.",
   location: "Kampala, Uganda",
   email: "keithunt35@duck.com",
   github: "https://github.com/keithunt-35",
@@ -357,6 +358,15 @@ export type TimelineItem = {
 
 export const timeline: TimelineItem[] = [
   {
+    id: "nakai",
+    type: "work",
+    title: "Co-founder & CEO",
+    org: "Nakai Technologies",
+    location: "Kampala, Uganda",
+    period: "Present",
+    bullets: ["Co-founded the company and lead it as CEO"],
+  },
+  {
     id: "gdg-lead",
     type: "community",
     title: "Lead",
@@ -553,6 +563,11 @@ export type Achievement = {
 };
 
 export const achievements: Achievement[] = [
+  {
+    title: "Co-founder & CEO — Nakai Technologies",
+    detail: "Building a technology company from Kampala",
+    year: "Present",
+  },
   {
     title: "Lead — GDG on Campus Makerere University",
     detail: "Running Google's developer community at COCIS since June 2026",

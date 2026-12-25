@@ -6,8 +6,9 @@ import { FormSkeleton } from "@/components/ui/Skeleton";
 import { SocialList } from "@/components/ui/SocialLinks";
 
 const SUBJECTS = [
-  "Internship or job",
+  "Partnership or business",
   "Let's collaborate",
+  "Speaking or an event",
   "Hackathon team",
   "Open source",
   "Just saying hi",
@@ -148,8 +149,9 @@ export default function Contact() {
       <p className="section-label">08 — Contact</p>
       <h2 className="section-heading">Let&apos;s build something</h2>
       <p className="section-sub">
-        Internships, collabs, hackathon teams, hard problems. If it sits at the intersection
-        of tech and Africa, I want to hear about it.
+        Partnerships, collaborations, events, hackathon teams, or a hard problem worth
+        solving. If it sits at the intersection of tech and Africa, I&apos;d like to hear
+        about it.
       </p>
 
       <div className="mt-12 grid gap-16 lg:grid-cols-12">
@@ -321,19 +323,18 @@ export default function Contact() {
               Usually back in 48 hours
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-mute">
-              Urgent? Email is fastest. Open to internships, contract work, hackathons, and
-              developer talks.
+              Email is fastest. Every note gets read.
             </p>
           </div>
 
           {/* Open to */}
-          <ul className="space-y-2" aria-label="What I'm open to">
+          <ul className="space-y-2" aria-label="Good reasons to write">
             {[
-              "Internships",
-              "Freelance / contract work",
-              "Hackathon collaborations",
-              "Open-source contributions",
-              "Developer community talks",
+              "Partnering with Nakai Technologies",
+              "Building something together",
+              "Speaking at or co-hosting a developer event",
+              "Hackathon teams",
+              "Open-source and IoT projects",
             ].map((item) => (
               <li
                 key={item}

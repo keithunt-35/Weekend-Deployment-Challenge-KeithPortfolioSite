@@ -6,6 +6,7 @@ const FACTS = [
   ["Degree",    "BSc Software Engineering"],
   ["School",    "Makerere University"],
   ["Languages", "English · Runyoro · Luganda"],
+  ["Company",   "Co-founder & CEO, Nakai Technologies"],
   ["Community", "Lead, GDG on Campus Makerere"],
   ["Club",      "VP, Makerere Legal Tech Club"],
   ["Sport",     "Tennis (assistant captain) · Golf · Squash"],
@@ -62,7 +63,8 @@ export default function About() {
             April 2026 Mastering Bitcoin cohort.
           </p>
           <p>
-            I lead <span className="text-ink">GDG on Campus Makerere University</span> (after
+            I co-founded <span className="text-ink">Nakai Technologies</span>, where I&apos;m
+            CEO. I also lead <span className="text-ink">GDG on Campus Makerere University</span> (after
             a year as its community manager), co-organize{" "}
             <span className="text-ink">BitDevs Kampala</span>, and serve as vice president of
             the <span className="text-ink">Makerere Legal Tech Club</span>. I&apos;ve helped

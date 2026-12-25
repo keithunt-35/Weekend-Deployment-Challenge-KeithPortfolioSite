@@ -30,7 +30,7 @@ const inter = Inter({
 
 const TITLE = "Keith Tugume — Software Engineer · Mobile, Bitcoin & AI · Kampala, Uganda";
 const DESCRIPTION =
-  "Keith Tugume is a software engineering student at Makerere University with a deep interest in IoT and C++, lead of GDG on Campus Makerere and co-organizer of BitDevs Kampala. He builds Android and Flutter apps, Bitcoin tools, and AI that speaks Luganda and Swahili.";
+  "Keith Tugume is co-founder and CEO of Nakai Technologies and a software engineering student at Makerere University with a deep interest in IoT and C++. Lead of GDG on Campus Makerere and co-organizer of BitDevs Kampala. He builds Android and Flutter apps, Bitcoin tools, and AI that speaks Luganda and Swahili.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   keywords: [
     "Keith Tugume",
     "Tugume Keith",
+    "Nakai Technologies",
     "keithunt-35",
     "Software Engineer Uganda",
     "Makerere University software engineering",
@@ -93,7 +94,8 @@ const personJsonLd = {
   alternateName: "Tugume Keith",
   url: siteConfig.url,
   image: `${siteConfig.url}/keith.jpg`,
-  jobTitle: "Software Engineering Student",
+  jobTitle: "Co-founder & CEO",
+  worksFor: { "@type": "Organization", name: "Nakai Technologies" },
   address: { "@type": "PostalAddress", addressLocality: "Kampala", addressCountry: "UG" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Makerere University" },
   memberOf: [

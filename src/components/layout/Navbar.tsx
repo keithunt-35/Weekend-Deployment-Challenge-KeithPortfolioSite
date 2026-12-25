@@ -116,7 +116,7 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Hire me CTA */}
+        {/* Contact CTA */}
         <a
           href="#contact"
           className="hidden min-h-[44px] items-center bg-paper px-5 text-sm font-semibold
@@ -125,7 +125,7 @@ export default function Navbar() {
                      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper
                      md:inline-flex"
         >
-          Hire me
+          Get in touch
         </a>
 
         {/* Mobile hamburger */}
@@ -185,7 +185,7 @@ export default function Navbar() {
                        transition-[background-color,color] duration-120
                        hover:bg-clay hover:text-paper active:scale-[0.97]"
           >
-            Hire me
+            Get in touch
           </a>
         </div>
       )}

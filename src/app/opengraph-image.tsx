@@ -31,7 +31,7 @@ export default function OpengraphImage() {
             fontFamily: "monospace",
           }}
         >
-          Kampala · Makerere · Open to work
+          Kampala · Makerere · Nakai Technologies
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>

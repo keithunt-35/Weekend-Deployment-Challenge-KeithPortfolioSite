@@ -7,6 +7,7 @@ import PhotoFrame from "@/components/ui/PhotoFrame";
 import { SocialIconRow } from "@/components/ui/SocialLinks";
 
 const ROLES = [
+  "Co-founder & CEO, Nakai",
   "IoT builder",
   "C++ developer",
   "Android developer",
@@ -90,7 +91,7 @@ export default function Hero() {
 
             {/* Eyebrow */}
             <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-paper/40">
-              Kampala · Makerere · Open to work
+              Kampala · Makerere · Nakai Technologies
             </p>
 
             {/* Headline */}
