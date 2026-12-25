@@ -12,6 +12,7 @@ import {
   siInstagram,
   siPinterest,
   siReddit,
+  siTelegram,
   siTiktok,
   siX,
   siYoutube,
@@ -28,6 +29,7 @@ const BRAND_PATHS: Partial<Record<SocialKey, string>> = {
   reddit: siReddit.path,
   instagram: siInstagram.path,
   tiktok: siTiktok.path,
+  telegram: siTelegram.path,
 };
 
 export function SocialIcon({ name, size = 18 }: { name: SocialKey; size?: number }) {

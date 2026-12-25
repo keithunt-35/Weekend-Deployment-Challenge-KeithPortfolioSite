@@ -30,7 +30,7 @@ export const siteConfig = {
 
 export type SocialKey =
   | "github" | "linkedin" | "x" | "youtube" | "devto" | "discord"
-  | "pinterest" | "reddit" | "instagram" | "tiktok" | "email";
+  | "pinterest" | "reddit" | "instagram" | "tiktok" | "telegram" | "email";
 
 export type Social = { key: SocialKey; label: string; handle: string; href: string };
 
@@ -44,7 +44,8 @@ export const socials: Social[] = [
   { key: "discord",   label: "Discord",   handle: "Message me",    href: "https://discord.com/users/1203694228161429594" },
   { key: "pinterest", label: "Pinterest", handle: "",              href: "" },
   { key: "reddit",    label: "Reddit",    handle: "u/keithunt_35", href: "https://www.reddit.com/user/keithunt_35/" },
-  { key: "instagram", label: "Instagram", handle: "",              href: "" },
+  { key: "instagram", label: "Instagram", handle: "@keithunt_35",  href: "https://www.instagram.com/keithunt_35/" },
+  { key: "telegram",  label: "Telegram",  handle: "@keithunt_35",  href: "https://t.me/keithunt_35" },
   { key: "tiktok",    label: "TikTok",    handle: "",              href: "" },
   { key: "email",     label: "Email",     handle: siteConfig.email, href: `mailto:${siteConfig.email}` },
 ];
