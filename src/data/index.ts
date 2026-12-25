@@ -59,6 +59,8 @@ export type Skill = {
 
 export type SkillGroup = {
   label: string;
+  /** One line shown under the group title */
+  blurb: string;
   icon: string;
   skills: Skill[];
 };
@@ -66,6 +68,7 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   {
     label: "Programming Languages",
+    blurb: "What I write in most weeks, from Android apps to AI scripts.",
     icon: "code",
     skills: [
       {
@@ -102,6 +105,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: "Specializations",
+    blurb: "The kinds of problems I go looking for.",
     icon: "layers",
     skills: [
       {
@@ -138,6 +142,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: "Tools & Platforms",
+    blurb: "Where the code lives, runs and ships from.",
     icon: "wrench",
     skills: [
       {
