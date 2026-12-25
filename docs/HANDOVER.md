@@ -220,12 +220,14 @@ In order, with the commit that made each change:
 | `c53500b` | Contact form no longer fakes success; mailto fallback, optional Formspree |
 | `4cb87a8` | Real anchor links; mobile menu close bug fixed; Escape closes menu; headings no longer hide under the navbar; reduced motion; photo on phones |
 | `581ba11` | Replaced six invented projects with real, linked ones; corrected Btrust result; removed unattributed testimonials |
-| `e02eb84` … `88b44b8` | Social links with brand icons: GitHub, LinkedIn, X, YouTube, DEV, Discord, Reddit, Instagram, Telegram, email |
+| `2d59793` | README updated for Amplify hosting and the contact form |
+| `e02eb84`, `e2a05cb`, `8586578`, `b820719`, `88b44b8` | Social links with brand icons: GitHub, LinkedIn, X, YouTube, DEV, Discord, Reddit, Instagram, Telegram, email; footer keeps them on one row |
 | `41f4cd0`, `2406d7b` | Tools and Path sections redesigned so they aren't cramped (skill bands, vertical timeline) |
 | `e23221a`, `2cc4049` | GDG on Campus (community manager, then lead), BitDevs Kampala co-organizer, Makerere Legal Tech Club VP, 10+ hackathons, new "Behind the scenes" section, certifications, Mandela SS Hoima, sports |
 | `54f93c7` | Expected graduation 2029 |
 | `1d869fa` | IoT as the main interest; C++ (Advanced) and Rust (Familiar) |
 | `0cb9cea` | Co-founder & CEO at Nakai Technologies; "Hire me" → "Get in touch"; contact copy about partnerships and events instead of internships |
+| `5efa5a4` | This guide, a refreshed README, `npm run typecheck` and `npm run check:links`; `SITE_CONTENT.md` marked archived |
 
 ### Where the content came from
 
