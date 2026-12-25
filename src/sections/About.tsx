@@ -1,12 +1,13 @@
 import PhotoFrame from "@/components/ui/PhotoFrame";
-import { stats } from "@/data";
+import { siteConfig, stats } from "@/data";
 
 const FACTS = [
   ["Location",  "Kampala, Uganda"],
   ["Degree",    "BSc Software Engineering"],
   ["School",    "Makerere University"],
   ["Languages", "English · Runyoro · Luganda"],
-  ["Sport",     "Assistant tennis captain"],
+  ["Community", "Lead, GDG on Campus Makerere"],
+  ["Sport",     "Tennis (assistant captain) · Golf"],
   ["Email",     "keithunt35@duck.com"],
 ] as const;
 
@@ -14,7 +15,8 @@ const NOW = [
   "Getting MUKLadder ready for the whole tennis club",
   "Going deeper on Bitcoin and Lightning",
   "Building AI tools that explain things in Luganda",
-  "Training for competitive tennis",
+  "Leading GDG on Campus Makerere and co-organizing BitDevs Kampala",
+  "Playing tennis and golf",
 ];
 
 export default function About() {
@@ -42,7 +44,8 @@ export default function About() {
             <span className="text-ink">Bitcoin</span>, and{" "}
             <span className="text-ink">applied AI</span>. Lately that means Android apps that
             keep working offline, a Flutter app that runs our tennis ladder, and AI that reads
-            a medicine label back to you in Luganda.
+            a medicine label back to you in Luganda. More than ten hackathons taught me to
+            ship something working by the deadline.
           </p>
           <p>
             Before that came the IoT-ra Lab internship: embedded hardware, hackathons, and more
@@ -51,10 +54,21 @@ export default function About() {
             April 2026 Mastering Bitcoin cohort.
           </p>
           <p>
-            I do community work for GDG on Campus and Web3 Club Makerere, and bring demos to
-            BitDevs Kampala. Mostly that means proving Merkle trees and smart contracts
-            aren&apos;t magic tricks. Off the keyboard I&apos;m assistant captain of the
-            Makerere tennis team.
+            I lead <span className="text-ink">GDG on Campus Makerere University</span> and
+            co-organize <span className="text-ink">BitDevs Kampala</span>. Mostly that means
+            getting people in a room and proving Merkle trees and smart contracts aren&apos;t
+            magic tricks. Off the keyboard I&apos;m assistant captain of the Makerere tennis
+            team, and you&apos;ll find me on the golf course too. Some of the swings are{" "}
+            <a
+              href={siteConfig.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink underline underline-offset-4 transition-colors duration-120
+                         hover:text-clay"
+            >
+              on my YouTube
+            </a>
+            .
           </p>
           <p className="text-ink font-medium">
             If you&apos;re building something ambitious and need someone who likes hard

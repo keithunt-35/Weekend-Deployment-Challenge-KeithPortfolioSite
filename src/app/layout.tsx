@@ -30,7 +30,7 @@ const inter = Inter({
 
 const TITLE = "Keith Tugume — Software Engineer · Mobile, Bitcoin & AI · Kampala, Uganda";
 const DESCRIPTION =
-  "Keith Tugume is a software engineering student at Makerere University building Android and Flutter apps, Bitcoin tools, and AI that speaks Luganda and Swahili. Open to internships and collaborations.";
+  "Keith Tugume is a software engineering student at Makerere University, lead of GDG on Campus Makerere and co-organizer of BitDevs Kampala. He builds Android and Flutter apps, Bitcoin tools, and AI that speaks Luganda and Swahili.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -49,6 +49,8 @@ export const metadata: Metadata = {
     "Flutter developer Uganda",
     "Bitcoin developer Africa",
     "Btrust Builders",
+    "GDG on Campus Makerere University lead",
+    "BitDevs Kampala",
     "Luganda AI",
   ],
   authors: [{ name: "Keith Tugume", url: siteConfig.github }],
@@ -92,6 +94,10 @@ const personJsonLd = {
   jobTitle: "Software Engineering Student",
   address: { "@type": "PostalAddress", addressLocality: "Kampala", addressCountry: "UG" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Makerere University" },
+  memberOf: [
+    { "@type": "Organization", name: "GDG on Campus Makerere University" },
+    { "@type": "Organization", name: "BitDevs Kampala" },
+  ],
   knowsAbout: ["Android", "Flutter", "Firebase", "Bitcoin", "Generative AI", "Full-stack web"],
   sameAs: activeSocials.filter((s) => s.key !== "email").map((s) => s.href),
 };

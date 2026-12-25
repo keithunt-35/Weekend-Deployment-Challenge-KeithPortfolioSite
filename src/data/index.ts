@@ -12,12 +12,13 @@ export const siteConfig = {
   role: "Software Engineering Student",
   tagline: "Building the Tech Africa Deserves — One Line at a Time.",
   pitch:
-    "I build Android and Flutter apps, Bitcoin tools, and AI that understands Luganda and Swahili. Third-year Software Engineering student at Makerere University, and assistant captain of the tennis club when I'm not shipping.",
+    "I build Android and Flutter apps, Bitcoin tools, and AI that understands Luganda and Swahili. Third-year Software Engineering student at Makerere University, lead of GDG on Campus Makerere and co-organizer of BitDevs Kampala. Off the keyboard: tennis and golf.",
   location: "Kampala, Uganda",
   email: "keithunt35@duck.com",
   github: "https://github.com/keithunt-35",
   twitter: "https://x.com/keithunt_35",
   linkedin: "https://www.linkedin.com/in/keithunt35",
+  youtube: "https://www.youtube.com/@keithunt_35",
   university: "Makerere University",
   degree: "BSc Software Engineering",
 };
@@ -37,7 +38,7 @@ export const socials: Social[] = [
   { key: "github",    label: "GitHub",    handle: "keithunt-35",   href: siteConfig.github },
   { key: "linkedin",  label: "LinkedIn",  handle: "keithunt35",    href: siteConfig.linkedin },
   { key: "x",         label: "X",         handle: "@keithunt_35",  href: siteConfig.twitter },
-  { key: "youtube",   label: "YouTube",   handle: "@keithunt_35",  href: "https://www.youtube.com/@keithunt_35" },
+  { key: "youtube",   label: "YouTube",   handle: "@keithunt_35",  href: siteConfig.youtube },
   // Discord: use https://discord.com/users/<your numeric user ID> or a server invite
   { key: "discord",   label: "Discord",   handle: "",              href: "" },
   { key: "pinterest", label: "Pinterest", handle: "",              href: "" },
@@ -364,6 +365,32 @@ export const timeline: TimelineItem[] = [
     ],
   },
   {
+    id: "gdg",
+    type: "community",
+    title: "Lead",
+    org: "GDG on Campus Makerere University",
+    location: "Kampala, Uganda",
+    period: "2023 – Present",
+    bullets: [
+      "Lead the chapter: its organising team, event calendar and partnerships at COCIS",
+      "Chapter events include the Build with AI 2026 series, a Build with AI hackathon and the Pre-DevFest Kampala info session",
+      "Started as community manager running talks, workshops and study jams",
+    ],
+  },
+  {
+    id: "bitdevs",
+    type: "community",
+    title: "Co-organizer",
+    org: "BitDevs Kampala",
+    location: "Kampala, Uganda",
+    period: "2025 – Present",
+    bullets: [
+      "Help run Kampala's Bitcoin developer meetup, a Socratic seminar on Bitcoin research and open-source work",
+      "Built the interactive Merkle tree and SPV visualizer for the May 2026 session",
+      "Presented an sCrypt on-chain voting app at Blockchain DevFest Kampala 2025",
+    ],
+  },
+  {
     id: "btrust",
     type: "education",
     title: "Mastering Bitcoin",
@@ -375,30 +402,6 @@ export const timeline: TimelineItem[] = [
       "Eight weeks on Bitcoin internals from Mastering Bitcoin (3rd ed.)",
     ],
     tags: ["Keys & wallets", "Transactions", "Script", "Merkle trees", "Lightning"],
-  },
-  {
-    id: "gdg",
-    type: "community",
-    title: "Community Manager",
-    org: "GDG on Campus Makerere",
-    location: "Kampala, Uganda",
-    period: "2023 – Present",
-    bullets: [
-      "Help organise developer talks, workshops and study jams at COCIS",
-      "Maintain the chapter's GitHub org and event communications",
-    ],
-  },
-  {
-    id: "bitdevs",
-    type: "community",
-    title: "Member & Demo Builder",
-    org: "BitDevs Kampala",
-    location: "Kampala, Uganda",
-    period: "2025 – Present",
-    bullets: [
-      "Built the interactive Merkle tree and SPV visualizer for the May 2026 session",
-      "Presented an sCrypt on-chain voting app at Blockchain DevFest Kampala 2025",
-    ],
   },
   {
     id: "web3club",
@@ -437,6 +440,7 @@ export const timeline: TimelineItem[] = [
       "Help run scheduling, rankings and match logistics for the club ladder",
       "Represent the club in inter-university competitions",
       "Building MUKLadder to replace the WhatsApp-and-spreadsheet ladder",
+      "Also on the golf course; some rounds are on my YouTube",
     ],
   },
 ];
@@ -451,6 +455,22 @@ export type Achievement = {
 };
 
 export const achievements: Achievement[] = [
+  {
+    title: "Lead — GDG on Campus Makerere University",
+    detail: "Running Google's developer community at COCIS",
+    year: "Present",
+    url: "https://gdg.community.dev/gdg-on-campus-makerere-university-kampala-uganda/",
+  },
+  {
+    title: "Co-organizer — BitDevs Kampala",
+    detail: "Bitcoin developer meetup in Kampala",
+    year: "Present",
+  },
+  {
+    title: "10+ hackathons",
+    detail: "MLH, Africa's Talking, Google Build with AI, Gemma 4 and more",
+    year: "2024–2026",
+  },
   {
     title: "Btrust Mastering Bitcoin — 11th of 18",
     detail: "April 2026 cohort, developers from 9 countries",
@@ -523,6 +543,9 @@ export const impossibleList: ImpossibleCategory[] = [
       { text: "Present a demo at a developer conference (Blockchain DevFest Kampala)", done: true },
       { text: "Build AI that speaks Luganda (Mukwano-Rafiki, Label Reader)", done: true },
       { text: "Complete an internship in a technical role (IoT-ra Lab)", done: true },
+      { text: "Lead a developer community (GDG on Campus Makerere)", done: true },
+      { text: "Co-organize a Bitcoin developer meetup (BitDevs Kampala)", done: true },
+      { text: "Compete in 10+ hackathons", done: true },
     ],
   },
   {
@@ -564,7 +587,7 @@ export const impossibleList: ImpossibleCategory[] = [
 
 export const stats = [
   { label: "Public repos", value: "90+" },
-  { label: "Hackathons", value: "5+" },
+  { label: "Hackathons", value: "10+" },
   { label: "Btrust rank", value: "11th" },
   { label: "Apps in Luganda", value: "3" },
   { label: "Languages spoken", value: "3" },
