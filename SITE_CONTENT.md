@@ -1,3 +1,7 @@
+> **ARCHIVED — do not reuse.** This was an early draft of the site copy. Many of its
+> projects, numbers and quotes could not be verified and were removed from the site in
+> December 2026. The live content is in `src/data/index.ts`; see `docs/HANDOVER.md`.
+
 # Keith Tugume — Complete Portfolio Website Content
 > Ready to copy-paste into Next.js / React components or a CMS.
 > All sections are labelled with the component/page they map to.

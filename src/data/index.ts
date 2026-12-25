@@ -41,7 +41,6 @@ export const socials: Social[] = [
   { key: "x",         label: "X",         handle: "@keithunt_35",  href: siteConfig.twitter },
   { key: "youtube",   label: "YouTube",   handle: "@keithunt_35",  href: siteConfig.youtube },
   { key: "devto",     label: "DEV",       handle: "keithunt35",    href: "https://dev.to/keithunt35" },
-  // Discord: use https://discord.com/users/<your numeric user ID> or a server invite
   { key: "discord",   label: "Discord",   handle: "Message me",    href: "https://discord.com/users/1203694228161429594" },
   { key: "pinterest", label: "Pinterest", handle: "",              href: "" },
   { key: "reddit",    label: "Reddit",    handle: "u/keithunt_35", href: "https://www.reddit.com/user/keithunt_35/" },
