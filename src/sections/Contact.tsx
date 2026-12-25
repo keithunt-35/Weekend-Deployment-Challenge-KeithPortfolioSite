@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { siteConfig } from "@/data";
 import { FormSkeleton } from "@/components/ui/Skeleton";
+import { SocialList } from "@/components/ui/SocialLinks";
 
 const SUBJECTS = [
   "Internship or job",
@@ -311,30 +312,7 @@ export default function Contact() {
             <h3 className="border-b border-ink pb-3 font-display text-xl font-semibold text-ink">
               Reach me directly
             </h3>
-            <ul className="divide-y divide-line">
-              {(
-                [
-                  [siteConfig.email,  `mailto:${siteConfig.email}`],
-                  ["keithunt-35",      siteConfig.github],
-                  ["@keithunt_35",     siteConfig.twitter],
-                  ["LinkedIn",         siteConfig.linkedin],
-                ] as [string, string][]
-              ).map(([label, href]) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target={href.startsWith("mailto") ? undefined : "_blank"}
-                    rel="noopener noreferrer"
-                    className="flex min-h-[44px] items-center text-sm text-mute
-                               underline-offset-4 transition-colors duration-[120ms]
-                               hover:text-ink hover:underline
-                               focus-visible:outline-none focus-visible:text-ink focus-visible:underline"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialList />
           </div>
 
           {/* Response time */}

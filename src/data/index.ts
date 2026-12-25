@@ -22,6 +22,33 @@ export const siteConfig = {
   degree: "BSc Software Engineering",
 };
 
+// ─── Socials ──────────────────────────────────────────────────────────────────
+// Rendered (with brand icons) in the hero, contact section and footer, and
+// listed in the search-engine profile data. Entries with an empty href are
+// hidden, so filling one in is all it takes to publish it.
+
+export type SocialKey =
+  | "github" | "linkedin" | "x" | "youtube" | "discord"
+  | "pinterest" | "reddit" | "instagram" | "tiktok" | "email";
+
+export type Social = { key: SocialKey; label: string; handle: string; href: string };
+
+export const socials: Social[] = [
+  { key: "github",    label: "GitHub",    handle: "keithunt-35",   href: siteConfig.github },
+  { key: "linkedin",  label: "LinkedIn",  handle: "keithunt35",    href: siteConfig.linkedin },
+  { key: "x",         label: "X",         handle: "@keithunt_35",  href: siteConfig.twitter },
+  { key: "youtube",   label: "YouTube",   handle: "@keithunt_35",  href: "https://www.youtube.com/@keithunt_35" },
+  // Discord: use https://discord.com/users/<your numeric user ID> or a server invite
+  { key: "discord",   label: "Discord",   handle: "",              href: "" },
+  { key: "pinterest", label: "Pinterest", handle: "",              href: "" },
+  { key: "reddit",    label: "Reddit",    handle: "",              href: "" },
+  { key: "instagram", label: "Instagram", handle: "",              href: "" },
+  { key: "tiktok",    label: "TikTok",    handle: "",              href: "" },
+  { key: "email",     label: "Email",     handle: siteConfig.email, href: `mailto:${siteConfig.email}` },
+];
+
+export const activeSocials = socials.filter((s) => s.href);
+
 // ─── Skills ───────────────────────────────────────────────────────────────────
 
 export type Skill = {

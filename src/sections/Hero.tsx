@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { siteConfig } from "@/data";
 import PhotoFrame from "@/components/ui/PhotoFrame";
+import { SocialIconRow } from "@/components/ui/SocialLinks";
 
 const ROLES = ["Android developer", "Flutter builder", "Bitcoin tinkerer", "AI for Luganda", "Full-stack dev"];
 
@@ -118,18 +119,9 @@ export default function Hero() {
               >
                 Read the story
               </a>
-              <a
-                href={siteConfig.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center px-1 text-sm
-                           text-paper/40 underline-offset-4
-                           transition-colors duration-120 hover:text-paper hover:underline
-                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper"
-              >
-                GitHub ↗
-              </a>
             </div>
+
+            <SocialIconRow tone="dark" className="-ml-3 mt-8" />
           </div>
 
           {/* ── Right: headshot ── */}

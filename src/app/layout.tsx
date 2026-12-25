@@ -3,7 +3,7 @@ import { Fraunces, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { siteConfig } from "@/data";
+import { activeSocials, siteConfig } from "@/data";
 
 /* Self-hosted at build time by next/font: no render-blocking request to
    Google Fonts and no layout shift while fonts load. */
@@ -93,7 +93,7 @@ const personJsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Kampala", addressCountry: "UG" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Makerere University" },
   knowsAbout: ["Android", "Flutter", "Firebase", "Bitcoin", "Generative AI", "Full-stack web"],
-  sameAs: [siteConfig.github, siteConfig.twitter, siteConfig.linkedin],
+  sameAs: activeSocials.filter((s) => s.key !== "email").map((s) => s.href),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

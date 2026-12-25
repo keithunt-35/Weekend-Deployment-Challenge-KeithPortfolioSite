@@ -99,6 +99,7 @@ All site content lives in one file: **`src/data/index.ts`**
 | Export | What it controls |
 |---|---|
 | `siteConfig` | Name, tagline, pitch, social links |
+| `socials` | Social profiles with brand icons (empty `href` = hidden) |
 | `skillGroups` | All three skill columns |
 | `projects` | Project case studies (title, stack, problem, solution, outcome, links) |
 | `timeline` | Experience and education entries |

@@ -1,11 +1,4 @@
-import { siteConfig } from "@/data";
-
-const LINKS = [
-  { label: "GitHub",  href: siteConfig.github },
-  { label: "X",       href: siteConfig.twitter },
-  { label: "LinkedIn", href: siteConfig.linkedin },
-  { label: "Email",   href: `mailto:${siteConfig.email}` },
-];
+import { SocialIconRow } from "@/components/ui/SocialLinks";
 
 export default function Footer() {
   return (
@@ -19,23 +12,9 @@ export default function Footer() {
           Keith Tugume
         </p>
 
-        {/* Links — centred on desktop */}
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-1 sm:justify-center">
-          {LINKS.map(({ label, href }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith("mailto") ? undefined : "_blank"}
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center px-3 text-sm text-mute
-                         underline-offset-4 transition-colors duration-[120ms]
-                         hover:text-ink hover:underline
-                         focus-visible:outline-none focus-visible:rounded-sm
-                         focus-visible:ring-2 focus-visible:ring-ink"
-            >
-              {label}
-            </a>
-          ))}
+        {/* Socials — centred on desktop */}
+        <nav aria-label="Footer navigation" className="sm:flex sm:justify-center">
+          <SocialIconRow className="-ml-3 sm:ml-0 sm:justify-center" />
         </nav>
 
         {/* Copyright */}
